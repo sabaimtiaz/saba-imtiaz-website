@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "captured_at": "2026-08-22T08:35:29+00:00",
+  "site": "https://sabaimtiaz.com",
+  "sitemap_url": "https://sabaimtiaz.com/sitemap.xml",
+  "source": "public HTML pages listed in sitemap.xml, plus same-site links discovered during crawl",
+  "page_count": 19,
+  "error_count": 1,
+  "pages": [
+    {
+      "url": "https://sabaimtiaz.com",
+      "slug": "root",
+      "title": "Saba Imtiaz",
+      "file": "pages/root.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/about",
+      "slug": "about",
+      "title": "About — Saba Imtiaz",
+      "file": "pages/about.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/bbc",
+      "slug": "bbc",
+      "title": "BBC — Saba Imtiaz",
+      "file": "pages/bbc.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/books",
+      "slug": "books",
+      "title": "Books — Saba Imtiaz",
+      "file": "pages/books.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/culture-books",
+      "slug": "culture-books",
+      "title": "Culture & Books — Saba Imtiaz",
+      "file": "pages/culture-books.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/food",
+      "slug": "food",
+      "title": "Food — Saba Imtiaz",
+      "file": "pages/food.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/guardian",
+      "slug": "guardian",
+      "title": "The Guardian — Saba Imtiaz",
+      "file": "pages/guardian.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/home",
+      "slug": "home",
+      "title": "Work — Saba Imtiaz",
+      "file": "pages/home.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/khibook",
+      "slug": "khibook",
+      "title": "Karachi, You're Killing Me! — Saba Imtiaz",
+      "file": "pages/khibook.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/literary-hub",
+      "slug": "literary-hub",
+      "title": "Literary Hub — Saba Imtiaz",
+      "file": "pages/literary-hub.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/main",
+      "slug": "main",
+      "title": "Saba Imtiaz",
+      "file": "pages/main.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/marie-claire",
+      "slug": "marie-claire",
+      "title": "Marie Claire — Saba Imtiaz",
+      "file": "pages/marie-claire.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/nyt",
+      "slug": "nyt",
+      "title": "The New York Times — Saba Imtiaz",
+      "file": "pages/nyt.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/profiles-interviews",
+      "slug": "profiles-interviews",
+      "title": "Profiles & Interviews — Saba Imtiaz",
+      "file": "pages/profiles-interviews.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/religion",
+      "slug": "religion",
+      "title": "Religion — Saba Imtiaz",
+      "file": "pages/religion.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/roads-kingdoms",
+      "slug": "roads-kingdoms",
+      "title": "Roads & Kingdoms — Saba Imtiaz",
+      "file": "pages/roads-kingdoms.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/saveur",
+      "slug": "saveur",
+      "title": "SAVEUR — Saba Imtiaz",
+      "file": "pages/saveur.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/style-beauty",
+      "slug": "style-beauty",
+      "title": "Style — Saba Imtiaz",
+      "file": "pages/style-beauty.json"
+    },
+    {
+      "url": "https://sabaimtiaz.com/the-atlantic",
+      "slug": "the-atlantic",
+      "title": "The Atlantic — Saba Imtiaz",
+      "file": "pages/the-atlantic.json"
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://sabaimtiaz.com/the-christian-science-monitor-1",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    }
+  ]
+}
