@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saba Imtiaz · Prototype A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Franklin:wght@500;600&display=swap">
+<style>
+/* Layout: a magazine front page. Big centred name, one lead story, a dated list beside a newsletter sidebar. */
+:root {
+  --bg: #ffffff; --fg: #161514; --muted: #6d6864; --rule: #e6e2de; --accent: #b8102c; --chip: #f4f1ee;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --label: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #131211; --fg: #f2efeb; --muted: #a39d97; --rule: #2e2b29; --accent: #ff6b7d; --chip: #201e1c; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #131211; --fg: #f2efeb; --muted: #a39d97; --rule: #2e2b29; --accent: #ff6b7d; --chip: #201e1c; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 var(--body); -webkit-font-smoothing: antialiased; text-wrap: pretty; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+ul { list-style: none; margin: 0; padding: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.label { font: 600 0.75rem/1 var(--label); letter-spacing: 0.16em; text-transform: uppercase; }
+
+.mockbar { border-bottom: 1px solid var(--rule); font: 500 0.75rem/1.4 var(--label); color: var(--muted); }
+.mockbar .wrap { display: flex; justify-content: space-between; gap: 12px; padding-block: 8px; flex-wrap: wrap; }
+.mockbar a { text-decoration: underline; text-underline-offset: 2px; }
+
+.masthead { text-align: center; padding-block: 28px 0; }
+.masthead .kicker { color: var(--muted); }
+.masthead h1 { font: 400 clamp(3rem, 11vw, 7.5rem)/0.95 var(--display); letter-spacing: -0.01em; margin: 14px 0 22px; font-optical-sizing: auto; }
+.nav { border-block: 1px solid var(--rule); }
+.nav ul { display: flex; justify-content: center; flex-wrap: wrap; padding-block: 13px; }
+.nav li + li::before { content: "|"; color: var(--rule); margin: 0 18px; }
+.nav a { font: 500 0.86rem/1 var(--label); letter-spacing: 0.2em; text-transform: uppercase; }
+
+.section-head { text-align: center; margin: 0 0 22px; }
+.front { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; padding-block: 44px 56px; }
+.lead-col { min-width: 0; }
+
+/* Lead story */
+.lead .entry { text-align: center; padding-bottom: 34px; border-bottom: 1px solid var(--rule); margin-bottom: 8px; display: block; }
+.lead .entry-meta { justify-content: center; }
+.lead .entry-title { display: block; font: 500 clamp(1.8rem, 4.4vw, 3rem)/1.08 var(--display); text-wrap: balance; margin: 12px auto 14px; max-width: 18ch; }
+.lead .entry-dek { font-size: 1.15rem; color: var(--muted); max-width: 46ch; margin: 0 auto; font-style: italic; }
+.lead .entry-form { display: none; }
+
+/* The Latest list, The Cut style: date left in red, headline right */
+.entry { display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--rule); }
+.entry-meta { display: flex; gap: 10px; flex-wrap: wrap; font: 600 0.72rem/1.5 var(--label); letter-spacing: 0.12em; text-transform: uppercase; }
+.list .entry-meta { flex-direction: column; gap: 2px; grid-row: span 3; }
+.entry-date { color: var(--accent); }
+.entry-outlet { color: var(--muted); }
+.entry-title { font: 500 1.22rem/1.32 var(--display); text-wrap: balance; }
+.entry-dek { margin: 5px 0 0; font-size: 0.95rem; color: var(--muted); }
+.entry-form { justify-self: start; margin-top: 6px; font: 600 0.7rem/1 var(--label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.more { text-align: center; margin-top: 18px; }
+.more a { color: var(--accent); }
+
+/* Sidebar */
+.side { display: grid; gap: 40px; align-content: start; min-width: 0; }
+.box h2 { margin: 0 0 6px; }
+.box .box-title { font: 500 1.6rem/1.1 var(--display); margin: 0 0 8px; }
+.box p { margin: 0 0 14px; font-size: 0.95rem; color: var(--muted); }
+.nl-post { padding: 10px 0; border-top: 1px solid var(--rule); display: grid; gap: 2px; }
+.nl-post a { font: 500 1.02rem/1.3 var(--display); }
+.nl-date { font: 600 0.7rem/1 var(--label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.signup { display: flex; margin-top: 16px; border: 1px solid var(--fg); }
+.signup input { flex: 1; min-width: 0; border: 0; padding: 11px 12px; font: 0.95rem var(--body); background: var(--bg); color: var(--fg); }
+.signup button { border: 0; background: var(--fg); color: var(--bg); font: 600 0.72rem/1 var(--label); letter-spacing: 0.14em; text-transform: uppercase; padding: 0 14px; cursor: pointer; }
+.signup-note { font: 500 0.75rem/1.4 var(--label); color: var(--accent); min-height: 1.2em; margin-top: 8px; }
+
+/* Bands */
+.band { border-top: 1px solid var(--rule); padding-block: 48px; }
+.browse-row { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 8px 0; }
+.browse-axis { font: 600 0.72rem/1 var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.browse-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--rule); background: var(--bg); color: var(--fg); font: 500 0.8rem/1 var(--label); padding: 7px 11px; border-radius: 999px; cursor: pointer; }
+.chip:hover { border-color: var(--fg); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.browse-count { margin: 20px 0 4px; color: var(--muted); font: 500 0.8rem/1 var(--label); }
+.browse-list { columns: 2; column-gap: 48px; }
+.browse-list .entry { break-inside: avoid; }
+
+.books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+.book { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; align-items: start; }
+.book-cover img { box-shadow: 0 1px 0 var(--rule); }
+.book-title { font: 500 1.7rem/1.1 var(--display); margin: 0 0 4px; }
+.book-sub { margin: 0 0 10px; font-style: italic; }
+.book-detail { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+.book-link { font: 600 0.72rem/1 var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+.about p { font-size: 1.1rem; margin: 0 0 14px; max-width: 58ch; }
+.contact { font: 500 0.9rem var(--label); color: var(--muted); }
+.contact span { color: var(--fg); user-select: all; }
+
+footer { border-top: 1px solid var(--rule); padding-block: 26px 40px; text-align: center; color: var(--muted); font: 500 0.78rem/1.5 var(--label); }
+
+@media (max-width: 860px) {
+  .front, .two { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .browse-list { columns: 1; }
+  .books { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .nav li + li::before { margin: 0 9px; }
+  .nav a { letter-spacing: 0.12em; font-size: 0.74rem; }
+  .entry { grid-template-columns: minmax(0, 1fr); }
+  .list .entry-meta { flex-direction: row; gap: 10px; grid-row: auto; margin-bottom: 4px; }
+  .browse-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .book { grid-template-columns: 110px minmax(0, 1fr); gap: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="mockbar"><div class="wrap"><span>Prototype A of 3 · <strong>Magazine</strong> · a mockup, so most menu links don’t go anywhere yet</span><a href="index.html">← All three directions</a></div></div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="label kicker">Journalist · Researcher · Author</div>
+    <h1>Saba Imtiaz</h1>
+  </div>
+  <nav class="nav" aria-label="Main"><ul class="wrap">
+    <li><a href="#browse">Writing</a></li><li><a href="#books">Books</a></li><li><a href="#audio">Audio</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#about">About</a></li>
+  </ul></nav>
+</header>
+
+<main>
+  <div class="wrap front">
+    <section class="lead-col" aria-labelledby="latest-h">
+      <h2 id="latest-h" class="label section-head">The Latest</h2>
+      <div class="lead"><ul data-lead></ul></div>
+      <ul class="list" data-latest-after-lead></ul>
+      <p class="more label"><a href="#browse">All writing ›</a></p>
+    </section>
+
+    <aside class="side">
+      <section class="box" id="newsletter" aria-labelledby="nl-h">
+        <h2 id="nl-h" class="label" style="color:var(--accent)">Newsletter</h2>
+        <p class="box-title">Notes from NL</p>
+        <p>A 2000s-style blog masquerading as a newsletter: notes, takes, thoughts on living in the Netherlands, lists of books.</p>
+        <ul data-newsletter-posts></ul>
+        <form class="signup" data-signup>
+          <input id="nl-email-a" type="email" placeholder="Your email" aria-label="Email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="signup-note" data-signup-note></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="band" id="browse" aria-labelledby="browse-h">
+    <div class="wrap">
+      <h2 id="browse-h" class="label section-head">Browse the archive</h2>
+      <div data-browse></div>
+      <p class="browse-count" data-browse-count></p>
+      <ul class="list browse-list" data-browse-list></ul>
+    </div>
+  </section>
+
+  <section class="band" id="books" aria-labelledby="books-h">
+    <div class="wrap">
+      <h2 id="books-h" class="label section-head">Books</h2>
+      <div class="books" data-books></div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Audio and about">
+    <div class="wrap two">
+      <div id="audio">
+        <h2 class="label section-head" style="text-align:left">Audio</h2>
+        <ul class="list" data-audio></ul>
+      </div>
+      <div id="about" class="about">
+        <h2 class="label section-head" style="text-align:left">About</h2>
+        <p data-bio></p>
+        <p class="contact">Commissions and pitches: <span data-contact></span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© Saba Imtiaz · Newsletter on Buttondown · Instagram · Knitting</div></footer>
+
+<script src="content.js"></script>
+<script>renderSite({ latest: 7 });</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<title>Saba Imtiaz Website Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Libre+Caslon+Display&family=Jost:wght@300;400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a short cover letter, then three cards side by side, each set in its own direction's type, then the questions. */
+:root {
+  --bg: #fbfaf8; --fg: #1d1b1a; --muted: #6c6763; --rule: #e4e0dc; --card: #ffffff; --link: #1f2f8f;
+  --a: #b8102c; --b: #1f2f8f; --c: #6b2e3c; --c-bg: #f4e4dd;
+  --text: "Source Serif 4", Georgia, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #141312; --fg: #f0ece8; --muted: #a59f99; --rule: #2d2a28; --card: #1c1a19; --link: #9fb0ff; --a: #ff6b7d; --b: #9fb0ff; --c: #e3a3b1; --c-bg: #33242a; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #141312; --fg: #f0ece8; --muted: #a59f99; --rule: #2d2a28; --card: #1c1a19; --link: #9fb0ff; --a: #ff6b7d; --b: #9fb0ff; --c: #e3a3b1; --c-bg: #33242a; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 17px/1.6 var(--text); }
+a { color: var(--link); }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.page { max-width: 1120px; margin: 0 auto; padding-block: 48px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.intro { max-width: 640px; }
+.intro h1 { font: 400 clamp(2rem, 5vw, 2.8rem)/1.1 var(--text); margin: 0 0 18px; text-wrap: balance; }
+.intro p { margin: 0 0 14px; max-width: 65ch; text-wrap: pretty; }
+.small { font-size: 0.9rem; color: var(--muted); }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 40px 0 56px; }
+.card { background: var(--card); border: 1px solid var(--rule); display: grid; grid-template-rows: auto 1fr auto; min-width: 0; color: var(--fg); text-decoration: none; transition: border-color 0.15s; }
+.card:hover { border-color: var(--fg); }
+.sample { height: 170px; display: grid; place-items: center; padding: 20px; border-bottom: 1px solid var(--rule); text-align: center; }
+.s-a { font: 400 2.6rem/1 "Bodoni Moda", Didot, Georgia, serif; }
+.s-a small { display: block; font: 600 0.72rem/1 Arial, sans-serif; letter-spacing: 0.2em; color: var(--a); margin-bottom: 10px; }
+.s-b { font: 400 1.9rem/1.15 "Libre Caslon Display", Georgia, serif; color: var(--b); }
+.s-c { background: var(--c-bg); font: 300 1.3rem/1 "Jost", Futura, sans-serif; letter-spacing: 0.42em; text-transform: uppercase; color: var(--c); }
+.card-body { padding: 20px 22px 6px; }
+.card-body h2 { font-size: 1.25rem; margin: 0 0 4px; }
+.card-body .from { margin: 0 0 12px; font-style: italic; color: var(--muted); font-size: 0.92rem; }
+.card-body ul { margin: 0; padding-left: 18px; font-size: 0.95rem; }
+.card-body li + li { margin-top: 4px; }
+.open { padding: 14px 22px 20px; font-weight: 600; color: var(--link); }
+
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; border-top: 1px solid var(--rule); padding-top: 36px; }
+.two h2 { font-size: 1.3rem; margin: 0 0 12px; }
+.two ul, .two ol { margin: 0; padding-left: 20px; }
+.two li + li { margin-top: 8px; }
+.two > * { min-width: 0; }
+
+@media (max-width: 860px) { .cards, .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<div class="page">
+  <section class="intro">
+    <h1>Three directions for the new sabaimtiaz.com</h1>
+    <p>Each prototype is a homepage built from your real writing, books and newsletter. The three use the same content in the same order of importance. Only the look changes: type, colour and layout.</p>
+    <p>New writing comes first in all three. Every piece is stored once and tagged by form, topic and outlet. Try the <strong>Browse</strong> buttons on any page to see the same list sorted three ways.</p>
+    <p class="small">These are mockups. Article links go to the real articles. Menu links and the newsletter signup don’t do anything yet. The “form” labels (Essays, Reportage and so on) are our guesses and need your corrections.</p>
+  </section>
+
+  <div class="cards">
+    <a class="card" href="a-magazine.html">
+      <div class="sample s-a"><div><small>THE LATEST</small>Saba Imtiaz</div></div>
+      <div class="card-body">
+        <h2>A · Magazine</h2>
+        <p class="from">Based on The Cut</p>
+        <ul>
+          <li>Large name at the top, centred menu</li>
+          <li>Newest piece as a big headline, then a dated list</li>
+          <li>Newsletter in a column on the right</li>
+          <li>Black and white with a red accent</li>
+        </ul>
+      </div>
+      <div class="open">Open prototype A →</div>
+    </a>
+    <a class="card" href="b-editions.html">
+      <div class="sample s-b">Saba Imtiaz</div>
+      <div class="card-body">
+        <h2>B · Editions</h2>
+        <p class="from">Based on Fitzcarraldo Editions</p>
+        <ul>
+          <li>One classic book typeface throughout</li>
+          <li>Newest piece on a grey panel, like a book jacket</li>
+          <li>Writing listed like a contents page</li>
+          <li>Book covers shown large; one deep blue</li>
+        </ul>
+      </div>
+      <div class="open">Open prototype B →</div>
+    </a>
+    <a class="card" href="c-warm.html">
+      <div class="sample s-c">Saba Imtiaz</div>
+      <div class="card-body">
+        <h2>C · Warm</h2>
+        <p class="from">Based on Maschenfein’s colours</p>
+        <ul>
+          <li>Soft rose, sand and blue tiles</li>
+          <li>Newest piece in the largest tile</li>
+          <li>Newsletter, books, audio and knitting get their own tiles</li>
+          <li>Spaced capitals for the name; no script fonts</li>
+        </ul>
+      </div>
+      <div class="open">Open prototype C →</div>
+    </a>
+  </div>
+
+  <div class="two">
+    <section>
+      <h2>Same in all three</h2>
+      <ul>
+        <li>Newest writing at the top of the homepage</li>
+        <li>Newsletter: your latest Notes from NL posts appear on their own, plus a signup box</li>
+        <li>Writing sorted by form, topic and outlet, from one list</li>
+        <li>Book pages, an audio page, About and contact</li>
+        <li>Works on phones, with a dark version for people whose phones use dark mode</li>
+        <li>Hosted free on GitHub Pages. You add a new piece by adding a few lines to one file.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>What we’d like to know</h2>
+      <ol>
+        <li>Which direction feels most like you? Mixing is fine, for example B’s type with C’s colours.</li>
+        <li>Anything that bothers you: a font, a colour, too much white space or too little.</li>
+        <li>Are Fiction, Reportage, Longform, Essays and Columns the right labels? Is anything missing, such as Reviews?</li>
+        <li>Should knitting get a spot on the homepage or only in the menu? What’s your Ravelry link?</li>
+        <li>Anything from the current site you’d like to drop?</li>
+      </ol>
+    </section>
+  </div>
+</div>

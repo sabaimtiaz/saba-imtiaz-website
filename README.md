@@ -11,6 +11,8 @@ The `data/` directory contains a point-in-time export of the existing public sit
 - `data/html/*.html` contains standalone HTML snapshots that can be opened directly in a browser.
 - `data/sitemap.xml` is the sitemap used to seed the export.
 - `data/README.md` documents the export in more detail.
+- `assets/images/books/` holds the book cover images, downloaded at full size from the Squarespace site so they survive the move.
+- `prototypes/` holds three homepage design directions for Saba to compare. They render from the shared `prototypes/content.js` and are mockups, not the final site.
 
 The export currently covers 19 reachable pages. It records external article and asset URLs but does not copy third-party resources. One obsolete internal link is retained as a recorded 404 in `data/site.json`.
 
