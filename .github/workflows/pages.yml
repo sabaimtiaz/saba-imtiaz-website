@@ -1,0 +1,55 @@
+# Builds the site in site/ with Jekyll and publishes it to GitHub Pages.
+# Runs whenever main changes, or by hand from the Actions tab.
+# In Saba's own repository, where the site sits at the top level, remove the two `working-directory` lines
+# and change `path: site/_site` to `path: _site`.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+          bundler-cache: true
+          working-directory: site
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Build with Jekyll
+        # Links and redirects use the address GitHub publishes to: the github.io preview now, sabaimtiaz.com once the domain is connected.
+        run: |
+          echo "url: \"${{ steps.pages.outputs.origin }}\"" > _config.ci.yml
+          bundle exec jekyll build --config _config.yml,_config.ci.yml --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

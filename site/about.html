@@ -1,0 +1,41 @@
+---
+layout: default
+title: About
+section: about
+fellowships:
+  - { year: 2019, text: "Kim Wall Memorial Fund, International Women’s Media Foundation" }
+  - { year: 2017, text: "International Reporting Project fellowship, reporting on gender and LGBTI rights" }
+  - { year: 2016, text: "Kathryn Davis Fellow for Peace, Middlebury Language School (Arabic, intensive summer programme)" }
+  - { year: 2014, text: "Visiting Carnegie Fellow, New America’s National Security Program" }
+---
+{%- assign outlets = site.writing | group_by: "outlet" | sort: "size" | reverse -%}
+<div class="page-head"><h1>About</h1></div>
+<div class="masonry">
+  <section class="tile t1 prose" aria-label="Biography">
+    <p class="big">I’m a freelance journalist, researcher and author. I write about culture, urban life, human rights, religion and food.</p>
+    <p>My work has appeared in the New York Times, the Guardian, Marie Claire, Roads and Kingdoms, and on the BBC. I’ve reported features from Jordan, Lebanon, the United Arab Emirates, Pakistan and Afghanistan. I’ve worked as a full-time reporter, and as a stringer, fixer, translator, TV show host, radio jockey and scriptwriter. I’m currently based in the Netherlands.</p>
+    <p>I’m the co-author, with Tooba Masood-Khan, of <a href="https://societygirlbook.com"><em>Society Girl: A Tale of Sex, Lies, and Scandal</em></a> (Roli Books, 2024). In 2021–2022, we co-hosted and co-produced the <a href="{{ '/audio/' | relative_url }}">Notes on a Scandal</a> podcast, about the life and death of the poet Mustafa Zaidi.</p>
+    <p>In 2014 I published my first novel, <a href="{{ '/books/karachi-youre-killing-me/' | relative_url }}"><em>Karachi, You’re Killing Me!</em></a> (Penguin Random House India). It was adapted into an Indian feature film, <a href="https://www.youtube.com/watch?v=DHuM6C6EyXE"><em>Noor</em></a>, in 2017.</p>
+  </section>
+  <section class="tile t3" aria-labelledby="contact-h">
+    <h2 class="caps" id="contact-h">Contact</h2>
+    <dl class="facts">
+      <div><dt>Commissions and pitches</dt><dd class="contact"><span>{{ site.contact }}</span></dd></div>
+      <div><dt>Books</dt><dd>Represented by <a href="http://www.wylieagency.com">The Wylie Agency</a></dd></div>
+      <div><dt>Languages</dt><dd>English, Arabic, Urdu, Persian, Dutch, Punjabi</dd></div>
+    </dl>
+    <div class="signup-block">
+      <p>Get <strong>{{ site.newsletter.name }}</strong>, my newsletter, by email.</p>
+      {% include signup.html id="about" %}
+    </div>
+  </section>
+  <section class="tile t2" aria-labelledby="fellow-h">
+    <h2 class="caps" id="fellow-h">Fellowships and awards</h2>
+    <ul class="link-list">{% for f in page.fellowships %}<li><span class="meta">{{ f.year }}</span>{{ f.text }}</li>{% endfor %}</ul>
+  </section>
+  <section class="tile t3" aria-labelledby="pubs-h">
+    <h2 class="caps" id="pubs-h">Written for</h2>
+    <ul class="outlets">{% for o in outlets limit: 24 %}<li><a href="{{ '/writing/' | relative_url }}#o-{{ o.name | slugify }}">{{ o.name }}</a></li>{% endfor %}</ul>
+    <p class="outlets-note">…and {{ outlets.size | minus: 24 }} more. <a href="{{ '/writing/' | relative_url }}">All {{ site.writing.size }} pieces →</a></p>
+  </section>
+</div>

@@ -4,6 +4,8 @@ This repository is the working space for the relaunch of [Saba Imtiaz's website]
 
 ## Current contents
 
+The new site is in `site/`: a Jekyll 4 site built and published by `.github/workflows/pages.yml`. Each article is one Markdown file in `site/_writing/` and each audio item one file in `site/_audio/`. [site/README.md](site/README.md) explains how to edit it. To preview it locally, run `bundle install` and then `bundle exec jekyll serve` inside `site/`.
+
 The `data/` directory contains a point-in-time export of the existing public site. It is the reference material for the relaunch while the new information architecture, design, and implementation are developed.
 
 - `data/site.json` is the export manifest and page index.

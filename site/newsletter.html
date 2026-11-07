@@ -1,0 +1,20 @@
+---
+layout: default
+title: Newsletter
+section: newsletter
+main_class: mosaic
+description: Notes from NL, Saba Imtiaz’s newsletter. A 2000s-style blog masquerading as a newsletter.
+---
+<section class="tile t3 span-12 nl-hero prose" aria-labelledby="nl-h">
+  <h1 id="nl-h" class="nl-name">{{ site.newsletter.name }}</h1>
+  <p class="big">A 2000s-style blog masquerading as a newsletter.</p>
+  <p>Notes, takes, emails that could have been a meeting, thoughts on living in the Netherlands, lists of books, a book of lists. By email, every few weeks.</p>
+  {% include signup.html id="newsletter-page" %}
+  <p class="outlets-note">Sent with Buttondown. Unsubscribe at any time.</p>
+</section>
+
+<section class="tile t2 span-12 nl-list" aria-labelledby="latest-h">
+  <h2 class="caps" id="latest-h">Latest letters</h2>
+  {% include newsletter-posts.html limit=10 %}
+  <a class="more" href="{{ site.newsletter.url }}/archive">Full archive on Buttondown</a>
+</section>

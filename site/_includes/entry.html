@@ -1,0 +1,9 @@
+{%- comment -%} One piece of writing or audio. Pass it as `item`. {%- endcomment -%}
+{%- assign label = include.item.date_label -%}
+<li class="entry"{% if include.data %} data-outlet="{{ include.item.outlet | escape }}" data-outlet-slug="{{ include.item.outlet | slugify }}" data-topics="{{ include.item.topics | join: '|' | escape }}" data-topic-slugs="{% for t in include.item.topics %}{{ t | slugify }}{% unless forloop.last %}|{% endunless %}{% endfor %}"{% endif %}>
+  <span class="entry-meta">{% unless include.hide_date %}{% if label != "" %}<span class="entry-date">{{ label }}</span>{% endif %}{% endunless %}<span class="entry-outlet">{{ include.item.outlet | default: include.item.show }}</span></span>
+  <a class="entry-title" href="{{ include.item.link }}">{{ include.item.title }}</a>
+  {%- if include.item.subtitle != "" and include.item.subtitle %}
+  <p class="entry-sub">{{ include.item.subtitle }}</p>
+  {%- endif %}
+</li>

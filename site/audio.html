@@ -1,0 +1,39 @@
+---
+layout: default
+title: Audio
+section: audio
+description: Saba Imtiaz’s podcast Notes on a Scandal, radio essays for the BBC World Service, and interviews.
+---
+{%- assign by_date = site.audio | sort: "date" | reverse -%}
+{%- assign series = by_date | where: "featured", true | first -%}
+{%- assign podcasts = by_date | where: "kind", "podcast" | where: "featured", false -%}
+{%- assign radio = by_date | where: "kind", "radio" -%}
+{%- assign interviews = by_date | where: "kind", "interview" -%}
+<div class="page-head"><h1>Audio</h1><p>A podcast series, radio essays for the BBC, and interviews.</p></div>
+<div class="masonry">
+  {%- if series -%}
+  <section class="tile t1 prose" aria-labelledby="series-h">
+    <p class="caps kicker">Podcast · {{ series.date_label }}</p>
+    <h2 id="series-h" class="nl-name" style="font-size: clamp(2rem, 4vw, 2.7rem)">{{ series.title }}</h2>
+    <p class="big">{{ series.subtitle }}</p>
+    <p>Co-hosted and co-produced with Tooba Masood-Khan. The reporting behind the series became the book <a href="{{ '/books/' | relative_url }}"><em>Society Girl</em></a>.</p>
+    <div class="pill-links"><a href="{{ series.link }}">Listen on Apple Podcasts</a><a href="https://societygirlbook.com/podcast">societygirlbook.com</a></div>
+  </section>
+  {%- endif -%}
+  <section class="tile t3" aria-labelledby="pod-h">
+    <h2 class="caps" id="pod-h">Other podcasts</h2>
+    <ul class="link-list">{% for a in podcasts %}<li><span class="meta">{{ a.date_label }} · {{ a.show }}</span><a href="{{ a.link }}">{{ a.title }}</a></li>{% endfor %}</ul>
+  </section>
+  <section class="tile t1" aria-labelledby="int-h">
+    <h2 class="caps" id="int-h">Interviews about the novel</h2>
+    <ul class="link-list">{% for a in interviews %}<li><span class="meta">{{ a.show }}</span><a href="{{ a.link }}">{{ a.title }}</a></li>{% endfor %}</ul>
+  </section>
+  <section class="tile t2" aria-labelledby="bbc-h">
+    <h2 class="caps" id="bbc-h">BBC World Service</h2>
+    {%- assign programmes = radio | group_by: "show" -%}
+    {%- for prog in programmes -%}
+    <p class="subhead caps">{{ prog.name | remove: "BBC World Service, " }}</p>
+    <ul class="link-list">{% for a in prog.items %}<li><span class="meta">{{ a.date_label }}</span><a href="{{ a.link }}">{{ a.title }}</a>{% if a.subtitle != "" %}<p class="entry-sub">{{ a.subtitle }}</p>{% endif %}</li>{% endfor %}</ul>
+    {%- endfor -%}
+  </section>
+</div>

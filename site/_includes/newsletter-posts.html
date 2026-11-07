@@ -1,0 +1,4 @@
+{%- comment -%} The latest letters, filled in from Buttondown when the page opens. Pass `limit`. {%- endcomment -%}
+<ul class="nl-posts" data-newsletter-feed data-feed="{{ site.newsletter.feed }}" data-limit="{{ include.limit | default: 3 }}">
+  <li><p class="nl-fallback">Read the latest letters in the <a href="{{ site.newsletter.url }}/archive">archive</a>.</p></li>
+</ul>

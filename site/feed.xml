@@ -1,0 +1,25 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.title }}: new writing</title>
+    <link>{{ '/' | absolute_url }}</link>
+    <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
+    <description>New writing by {{ site.title }}, with links to where it was published.</description>
+    <language>en</language>
+    {%- assign items = site.writing | sort: "date" | reverse -%}
+    {%- for item in items limit: 30 %}
+    <item>
+      <title>{{ item.title | xml_escape }}</title>
+      <link>{{ item.link | xml_escape }}</link>
+      <guid isPermaLink="true">{{ item.link | xml_escape }}</guid>
+      <pubDate>{{ item.date | date_to_rfc822 }}</pubDate>
+      <description>{{ item.outlet | xml_escape }}{% if item.subtitle != "" %}: {{ item.subtitle | xml_escape }}{% endif %}</description>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

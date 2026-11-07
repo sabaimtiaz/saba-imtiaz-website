@@ -1,0 +1,25 @@
+# Books, newest first. Used on the homepage and the Books page.
+# `link` is where the cover and button go: a page on this site, or another website.
+- title: Society Girl
+  subtitle: A Tale of Sex, Lies, and Scandal
+  kind: Non-fiction
+  year: 2024
+  detail: With Tooba Masood-Khan. Roli Books and Liberty Publishing.
+  blurb: A true-crime investigation into the death of the poet Mustafa Zaidi in 1970s Karachi, and the society scandal that followed.
+  cover: /assets/images/books/society-girl.jpg
+  link: https://societygirlbook.com
+  link_label: societygirlbook.com
+  quote: "Society Girl is a naturally, gloriously cinematic book — true crime, love, obsession, sex, a period drama set in the lives of the rich and the beautiful."
+  quote_source: Hindustan Times
+
+- title: Karachi, You’re Killing Me!
+  subtitle: Adapted as the film Noor (2017)
+  kind: Novel
+  year: 2014
+  detail: Penguin Random House India.
+  blurb: Ayesha is a twenty-something reporter in one of the world’s most dangerous cities, and her most pressing problem is how to straighten her hair during the power cuts.
+  cover: /assets/images/books/karachi-youre-killing-me.jpg
+  link: /books/karachi-youre-killing-me/
+  link_label: About the book
+  quote: "Refreshingly devoid of glosses and translations, Imtiaz’s novel is unapologetically faithful to the cultural nuances from which it emerges."
+  quote_source: Mint
