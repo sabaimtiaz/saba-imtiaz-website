@@ -44,16 +44,96 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .two li + li { margin-top: 8px; }
 .two > * { min-width: 0; }
 
+.round-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; border-top: 1px solid var(--rule); padding-top: 32px; margin-top: 56px; }
+.round-head h2 { font: 400 1.7rem/1.2 var(--text); margin: 0; }
+.round-head p { margin: 0; color: var(--muted); }
+.s-w { background: var(--c-bg); color: var(--fg); font: 400 1.9rem/1.1 "Libre Caslon Display", Georgia, serif; }
+.s-w small { display: block; font: 500 0.72rem/1 "Jost", sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: var(--c); margin-bottom: 10px; }
+.s-w.jost { font: 300 1.3rem/1 "Jost", Futura, sans-serif; letter-spacing: 0.42em; text-transform: uppercase; }
+.s-w.jost small { letter-spacing: 0.22em; }
+.writing-link { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--rule); padding: 18px 22px; margin: -38px 0 48px; color: var(--fg); text-decoration: none; }
+.writing-link:hover { border-color: var(--fg); }
+.writing-link strong { color: var(--link); }
 @media (max-width: 860px) { .cards, .two { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <div class="page">
   <section class="intro">
-    <h1>Three directions for the new sabaimtiaz.com</h1>
-    <p>Each prototype is a homepage built from your real writing, books and newsletter. The three use the same content in the same order of importance. Only the look changes: type, colour and layout.</p>
-    <p>New writing comes first in all three. Every piece is stored once and tagged by form, topic and outlet. Try the <strong>Browse</strong> buttons on any page to see the same list sorted three ways.</p>
-    <p class="small">These are mockups. Article links go to the real articles. Menu links and the newsletter signup don’t do anything yet. The “form” labels (Essays, Reportage and so on) are our guesses and need your corrections.</p>
+    <h1>Round 2: three takes on C</h1>
+    <p>All three keep C’s colours and boxes. In each one, About is now one of the first two boxes, and the homepage shows only the newest four pieces (three in Variant 2).</p>
+    <p>The full list now lives on its own <strong>Writing</strong> page: all 138 pieces from the old site, grouped by year, with buttons to narrow by topic or by publication. A “Written for” box on the homepage shows the range of places without listing every article.</p>
+    <p>Use the round <strong>Colours</strong> buttons at the top of any page to try four colour schemes: Rose, Sage, Delft blue and Night. The page remembers your choice as you click around.</p>
+    <p class="small">Still mockups. Article links go to the real articles; menu links and the signup box don’t do anything yet.</p>
   </section>
+
+  <div class="cards">
+    <a class="card" href="v1-tiles.html">
+      <div class="sample s-w"><div><small>About</small>Saba Imtiaz</div></div>
+      <div class="card-body">
+        <h2>Variant 1 · Tiles</h2>
+        <p class="from">Closest to C, in B’s Caslon</p>
+        <ul>
+          <li>Newest piece and About side by side at the top</li>
+          <li>Then three boxes: recent writing, Written for, newsletter</li>
+          <li>Books, audio and knitting below</li>
+        </ul>
+      </div>
+      <div class="open">Open variant 1 →</div>
+    </a>
+    <a class="card" href="v2-about-first.html">
+      <div class="sample s-w jost"><div><small>Written for</small>Saba Imtiaz</div></div>
+      <div class="card-body">
+        <h2>Variant 2 · About first</h2>
+        <p class="from">C’s original fonts, for comparison</p>
+        <ul>
+          <li>Opens with a wide introduction in your own words</li>
+          <li>Publications listed in one line under it</li>
+          <li>Three newest pieces as three equal boxes</li>
+        </ul>
+      </div>
+      <div class="open">Open variant 2 →</div>
+    </a>
+    <a class="card" href="v3-publications.html">
+      <div class="sample s-w"><div><small>Written for</small>The New York Times · The Guardian</div></div>
+      <div class="card-body">
+        <h2>Variant 3 · Publications</h2>
+        <p class="from">Caslon throughout</p>
+        <ul>
+          <li>About beside a large box of 20 publications</li>
+          <li>Newest writing in the second row</li>
+          <li>Each publication links to its pieces on the Writing page</li>
+        </ul>
+      </div>
+      <div class="open">Open variant 3 →</div>
+    </a>
+  </div>
+  <a class="writing-link" href="writing.html"><span><strong>Writing page</strong> · shared by all three variants: 138 pieces, 38 publications, filter by topic or outlet</span><span>Open →</span></a>
+
+  <div class="two">
+    <section>
+      <h2>What changed since round 1</h2>
+      <ul>
+        <li>About moved up, into the first row (or the whole first row, in Variant 2)</li>
+        <li>Homepage shows three or four pieces, not seventeen</li>
+        <li>The full archive moved to the Writing page</li>
+        <li>“Written for” shows the range of publications at a glance</li>
+        <li>Four colour schemes to try</li>
+        <li>The essays/reportage labels are hidden for now, since the old site didn’t record them for most pieces</li>
+      </ul>
+    </section>
+    <section>
+      <h2>What we’d like to know</h2>
+      <ol>
+        <li>Which variant, or which parts of each?</li>
+        <li>Caslon (Variants 1 and 3) or C’s original fonts (Variant 2)?</li>
+        <li>Which colour scheme? Should visitors get the colour buttons too, or should we pick one?</li>
+        <li>Is “Written for” the right way to show the range? Which publications should come first?</li>
+        <li>Does the Writing page work for finding things?</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="round-head"><h2>Round 1</h2><p>The first three directions, kept for reference.</p></div>
 
   <div class="cards">
     <a class="card" href="a-magazine.html">

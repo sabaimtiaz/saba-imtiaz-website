@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saba Imtiaz · Writing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="warm.css">
+<script src="writing-data.js"></script>
+<script src="warm.js"></script>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>Round 2 · <strong>Writing page</strong> · shared by all three variants</span><div class="palettes" data-palettes></div><a href="index.html" data-home>← Back</a></div></div>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="wordmark"><a href="index.html" data-home>Saba Imtiaz</a></p>
+    <nav aria-label="Main"><ul><li><a href="writing.html" aria-current="page">Writing</a></li><li><a href="#">Books</a></li><li><a href="#">Audio</a></li><li><a href="#">Newsletter</a></li><li><a href="#">About</a></li></ul></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h2>Writing</h2>
+    <p><span data-piece-total></span> pieces for <span data-outlet-total></span> publications since <span data-first-year></span>. Pick a topic or an outlet to narrow the list.</p>
+  </div>
+  <div class="filters" data-filters></div>
+  <p class="result-line" data-result-line></p>
+  <div data-archive></div>
+</main>
+
+<footer><div class="wrap">© Saba Imtiaz · Instagram · Buttondown · RSS</div></footer>
+<script>
+  // Send "Back" to whichever round 2 homepage the visitor came from.
+  try { const r = new URL(document.referrer); if (r.origin === location.origin && /\/v\d-[^/]+\.html$/.test(r.pathname)) document.querySelectorAll("[data-home]").forEach(a => { a.href = r.pathname.split("/").pop(); }); } catch {}
+</script>
+</body>
+</html>

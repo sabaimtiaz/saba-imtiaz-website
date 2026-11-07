@@ -68,6 +68,7 @@ window.SITE = {
     fill("[data-latest]", S.writing.slice(0, latestCount).map(entry).join(""));
     fill("[data-lead]", entry(S.writing[0]));
     fill("[data-latest-after-lead]", S.writing.slice(1, latestCount).map(entry).join(""));
+    fill("[data-latest-cards]", S.writing.slice(0, latestCount).map(w => `<div class="card"><ul>${entry(w)}</ul></div>`).join(""));
     fill("[data-audio]", S.audio.map(entry).join(""));
     fill("[data-newsletter-posts]", S.newsletter.posts.map(p => `<li class="nl-post">${link(p.url, esc(p.title))}<span class="nl-date">${esc(p.date)}</span></li>`).join(""));
     fill("[data-books]", S.books.map(b => `<article class="book">
