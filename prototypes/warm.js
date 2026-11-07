@@ -1,13 +1,20 @@
-// Round 2 helpers: colour switcher, outlet list, and the Writing page.
+// Round 2 and 3 helpers: colour switcher, outlet list, featured-piece box, option toggles, and the Writing page.
 // Load in <head> (not deferred) so a saved palette applies before the page paints.
 (() => {
-  const KEY = "saba-palette";
   const PALETTES = [["rose", "Rose"], ["sage", "Sage"], ["delft", "Delft blue"], ["night", "Night"]];
   const root = document.documentElement;
-  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-  const save = v => { try { localStorage.setItem(KEY, v); } catch {} };
-  const saved = read();
+  const get = (store, k) => { try { return store.getItem(k); } catch { return null; } };
+  const put = (store, k, v) => { try { store.setItem(k, v); } catch {} };
+  // A homepage can name its own storage key and starting palette (round 3 starts on Delft blue).
+  // The Writing page picks up whichever homepage the visitor came from in this tab.
+  if (root.dataset.paletteKey) { put(sessionStorage, "saba-palette-key", root.dataset.paletteKey); put(sessionStorage, "saba-palette-default", root.dataset.defaultPalette || ""); }
+  const KEY = root.dataset.paletteKey || get(sessionStorage, "saba-palette-key") || "saba-palette";
+  const DEFAULT = root.dataset.defaultPalette || get(sessionStorage, "saba-palette-default") || "";
+  const save = v => put(localStorage, KEY, v);
+  const saved = get(localStorage, KEY);
+  const prefersDark = (() => { try { return matchMedia("(prefers-color-scheme: dark)").matches; } catch { return false; } })();
   if (PALETTES.some(([k]) => k === saved)) root.dataset.palette = saved;
+  else if (DEFAULT && !prefersDark) root.dataset.palette = DEFAULT;
 
   const slug = s => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -29,6 +36,12 @@
     const rows = window.ARCHIVE || [];
     const all = countBy(rows.filter(r => r.outlet !== "Other"), r => r.outlet);
     document.querySelectorAll("[data-outlets]").forEach(el => {
+      if (el.dataset.source === "chosen" && window.SITE?.writtenFor) {
+        el.innerHTML = window.SITE.writtenFor.map(o => `<li><a href="writing.html#o-${slug(o)}">${esc(o)}</a></li>`).join("");
+        const note = el.parentElement.querySelector("[data-outlets-note]");
+        if (note) note.innerHTML = `…and ${all.length - window.SITE.writtenFor.length} more. <a href="writing.html">All ${rows.length} pieces →</a>`;
+        return;
+      }
       const limit = Number(el.dataset.limit || all.length);
       const showCount = el.dataset.counts === "true";
       el.innerHTML = all.slice(0, limit).map(([o, n]) => `<li><a href="writing.html#o-${slug(o)}">${esc(o)}</a>${showCount ? `<span class="count">${n}</span>` : ""}</li>`).join("");
@@ -39,6 +52,54 @@
     document.querySelectorAll("[data-piece-total]").forEach(el => { el.textContent = rows.length; });
     const years = rows.map(r => +(r.date.match(/\d{4}/) || [9999])[0]);
     document.querySelectorAll("[data-first-year]").forEach(el => { el.textContent = Math.min(...years); });
+  }
+
+  // Option toggles for round 3: where the signup sits, and how the main box behaves.
+  const OPTIONS = {
+    nl: ["Newsletter signup", [["strip", "Band under menu"], ["mast", "Under the name"], ["about", "In About box"], ["box", "Newsletter box"]]],
+    feature: ["Main box", [["gallery", "Gallery"], ["random", "Random pick"]]]
+  };
+  const OPT_KEY = "saba-r3-options";
+  function options() {
+    const bar = document.querySelector("[data-options]");
+    if (!bar) return;
+    let state = {}; try { state = JSON.parse(get(localStorage, OPT_KEY) || "{}"); } catch {}
+    Object.entries(OPTIONS).forEach(([k, [, vals]]) => { if (!vals.some(([v]) => v === state[k])) state[k] = vals[0][0]; root.dataset[k] = state[k]; });
+    const draw = () => {
+      bar.innerHTML = Object.entries(OPTIONS).map(([k, [label, vals]]) => `<div class="opt-group" role="group" aria-label="${label}"><span class="opt-label">${label}</span>${vals.map(([v, name]) => `<button type="button" class="opt" data-k="${k}" data-v="${v}" aria-pressed="${state[k] === v}">${name}</button>`).join("")}</div>`).join("");
+    };
+    bar.addEventListener("click", e => {
+      const b = e.target.closest(".opt"); if (!b) return;
+      state[b.dataset.k] = b.dataset.v; root.dataset[b.dataset.k] = b.dataset.v; put(localStorage, OPT_KEY, JSON.stringify(state));
+      draw(); if (b.dataset.k === "feature") featured();
+    });
+    draw();
+  }
+
+  // Main box: pieces marked `featured: true` in content.js, as a gallery or one random pick per visit.
+  let galleryTimer = null;
+  function featured() {
+    const box = document.querySelector("[data-featured]");
+    if (!box || !window.SITE) return;
+    clearInterval(galleryTimer);
+    const items = window.SITE.writing.filter(w => w.featured);
+    const card = w => `<div class="entry"><span class="entry-meta"><span class="entry-date">${esc(w.date)}</span><span class="entry-outlet">${esc(w.outlet)}</span></span><a class="entry-title" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.title)}</a>${w.dek ? `<p class="entry-dek">${esc(w.dek)}</p>` : ""}</div>`;
+    if (root.dataset.feature === "random") {
+      const w = items[Math.floor(Math.random() * items.length)];
+      box.innerHTML = `<p class="feat-label caps">Featured</p>${card(w)}<p class="feat-note">One of ${items.length} featured pieces, picked at random each visit. <button type="button" class="feat-again">Pick another</button></p>`;
+      box.querySelector(".feat-again").addEventListener("click", featured);
+      return;
+    }
+    let i = 0;
+    box.innerHTML = `<p class="feat-label caps">Featured</p><div class="slides">${items.map((w, n) => `<div class="slide" ${n ? "hidden" : ""}>${card(w)}</div>`).join("")}</div>
+      <div class="gallery-nav"><button type="button" class="gnav" data-step="-1" aria-label="Previous piece">←</button><span class="dots">${items.map((w, n) => `<button type="button" class="dot" data-n="${n}" aria-label="Show ${esc(w.title)}" aria-pressed="${n === 0}"></button>`).join("")}</span><button type="button" class="gnav" data-step="1" aria-label="Next piece">→</button><span class="gcount" aria-live="polite">1 / ${items.length}</span></div>`;
+    const slides = [...box.querySelectorAll(".slide")], dots = [...box.querySelectorAll(".dot")], count = box.querySelector(".gcount");
+    const show = n => { i = (n + items.length) % items.length; slides.forEach((s, k) => { s.hidden = k !== i; }); dots.forEach((d, k) => d.setAttribute("aria-pressed", String(k === i))); count.textContent = `${i + 1} / ${items.length}`; };
+    box.querySelector(".gallery-nav").addEventListener("click", e => { const s = e.target.closest("[data-step]"), d = e.target.closest("[data-n]"); if (s) show(i + Number(s.dataset.step)); if (d) show(Number(d.dataset.n)); });
+    // Turns the page every 8 seconds unless the visitor is reading it, using it, or prefers no motion.
+    let paused = false; ["mouseenter", "focusin"].forEach(ev => box.addEventListener(ev, () => { paused = true; })); ["mouseleave", "focusout"].forEach(ev => box.addEventListener(ev, () => { paused = false; }));
+    const still = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } })();
+    if (!still) galleryTimer = setInterval(() => { if (!paused && !document.hidden) show(i + 1); }, 8000);
   }
 
   function writingPage() {
@@ -77,7 +138,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    palettes(); outlets(); writingPage();
+    palettes(); options(); outlets(); featured(); writingPage();
     if (window.renderSite) window.renderSite({ latest: Number(document.body.dataset.latestCount || 4) });
   });
 })();

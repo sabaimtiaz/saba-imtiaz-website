@@ -1,28 +1,32 @@
 // Shared content for the three prototypes. Titles, outlets, descriptions and
 // URLs come from the captured site in data/. The `form` value on each piece is
 // a first guess for Saba to correct; the old site never recorded it.
+// `featured: true` puts a piece in the homepage's main box (gallery or random pick).
 window.SITE = {
   bio: "I'm an independent journalist, author, and researcher, and I write about culture, human rights, religion, food, and urban life. I've reported features from Jordan, Lebanon, the United Arab Emirates, Pakistan, and Afghanistan, and I'm currently based in the Netherlands.",
   contact: "saba[@]mm.st",
   writing: [
-    { title: "‘A woman should be ambitious – but she should come back home and cook food’", outlet: "Vittles", url: "https://www.vittlesmagazine.com/p/a-woman-should-be-ambitious-but-she", date: "2026", form: "Longform", topics: ["Food"], dek: "A history of Pakistani women’s cooking through the decades." },
+    { featured: true, title: "‘A woman should be ambitious – but she should come back home and cook food’", outlet: "Vittles", url: "https://www.vittlesmagazine.com/p/a-woman-should-be-ambitious-but-she", date: "2026", form: "Longform", topics: ["Food"], dek: "A history of Pakistani women’s cooking through the decades." },
     { title: "Book Review: Famesick by Lena Dunham", outlet: "Dunya Digital", url: "https://dunyadigital.co/books/book-review-famesick-by-lena-dunham?utm_source=sabaimtiaz&utm_medium=email&utm_campaign=books-spring-2026", date: "Spring 2026", form: "Essays", topics: ["Culture & Books"] },
     { title: "Broken Record", outlet: "Dunya Digital", url: "https://dunyadigital.co/blog/category/brokenrecord", date: "Ongoing", form: "Columns", topics: ["Culture & Books"], dek: "A regular column at Dunya Digital." },
     { title: "Cookbooks in Translation", outlet: "Vittles", url: "https://www.vittlesmagazine.com/p/cookbooks-in-translation", date: "2025", form: "Essays", topics: ["Food", "Culture & Books"], dek: "For Vittles’ Too Many Cookbooks supplement." },
-    { title: "The Irrepressible Natasha Noorani", outlet: "Dunya Digital", url: "https://dunyadigital.co/blog/the-irrepressible-natasha-noorani", date: "March 2025", form: "Longform", topics: ["Profiles & Interviews"], dek: "She knows how to make her way onto our playlists, and to make absolute earworms out of songs." },
+    { featured: true, title: "The Irrepressible Natasha Noorani", outlet: "Dunya Digital", url: "https://dunyadigital.co/blog/the-irrepressible-natasha-noorani", date: "March 2025", form: "Longform", topics: ["Profiles & Interviews"], dek: "She knows how to make her way onto our playlists, and to make absolute earworms out of songs." },
     { title: "The Vittles Christmas Guide", outlet: "Vittles", url: "https://www.vittlesmagazine.com/p/the-vittles-christmas-gift-guide-a13", date: "2024", form: "Essays", topics: ["Food"] },
     { title: "Eid Cakes are the Ultimate Dinner Present in Pakistan", outlet: "Goya", url: "https://www.goya.in/blog/eid-cakes-are-the-ultimate-dinner-present-in-pakistan", date: "April 29, 2022", form: "Reportage", topics: ["Food", "Religion"], dek: "A look at Pakistan’s tradition of gifting Eid cakes, what it signifies, and how that has changed over the years." },
     { title: "Spicy Things, Crunchy Things", outlet: "Vittles", url: "https://vittles.substack.com/p/spicy-things-crunchy-things", date: "July 5, 2021", form: "Longform", topics: ["Food"], dek: "The story of Karachi’s fast food." },
-    { title: "An Elegy for Karachi’s Empress Market", outlet: "Roads & Kingdoms", url: "https://roadsandkingdoms.com/2020/empress-market-karachi/", date: "Jan 9, 2020", form: "Essays", topics: ["Food"], dek: "The dismantling of Karachi’s markets and informal shops threatens the survival of the very people that make it a city." },
+    { featured: true, title: "An Elegy for Karachi’s Empress Market", outlet: "Roads & Kingdoms", url: "https://roadsandkingdoms.com/2020/empress-market-karachi/", date: "Jan 9, 2020", form: "Essays", topics: ["Food"], dek: "The dismantling of Karachi’s markets and informal shops threatens the survival of the very people that make it a city." },
     { title: "In Karachi, a Biryani for Hundreds to Celebrate the Full Moon", outlet: "SAVEUR", url: "https://www.saveur.com/story/travel/purnima-temple-karachi-pakistan/", date: "Dec 27, 2019", form: "Reportage", topics: ["Food", "Religion"], dek: "How one priest churns out cauldrons of food for Purnima, an auspicious day in the Hindu faith." },
     { title: "A Plague of Flies Descends on Karachi: ‘They’re Hounding People’", outlet: "The New York Times", url: "https://www.nytimes.com/2019/08/29/world/asia/karachi-flies-pakistan.html", date: "Aug 29, 2019", form: "Reportage", topics: [], dek: "Pakistan’s biggest city had heavy rains, bad drainage and a garbage problem — and now, bugs are everywhere." },
     { title: "‘People think we’re from another planet’: meet Karachi’s female cyclists", outlet: "The Guardian", url: "https://www.theguardian.com/cities/2019/jun/26/people-think-were-from-another-planet-meet-karachis-female-cyclists?CMP=share_btn_tw", date: "June 26, 2019", form: "Reportage", topics: ["Profiles & Interviews"] },
-    { title: "Forever prisoners: were a father and son wrongly ensnared by America’s war on terror?", outlet: "The Guardian", url: "https://www.theguardian.com/news/2018/dec/13/saifullah-uzair-paracha-guantanamo-bay-al-qaida-war-on-terror", date: "Dec 13, 2018", form: "Longform", topics: [] },
+    { featured: true, title: "Forever prisoners: were a father and son wrongly ensnared by America’s war on terror?", outlet: "The Guardian", url: "https://www.theguardian.com/news/2018/dec/13/saifullah-uzair-paracha-guantanamo-bay-al-qaida-war-on-terror", date: "Dec 13, 2018", form: "Longform", topics: [] },
     { title: "A New Generation Redefines What It Means to Be a Missionary", outlet: "The Atlantic", url: "https://www.theatlantic.com/international/archive/2018/03/young-missionaries/551585/?utm_source=gltw", date: "March 8, 2018", form: "Reportage", topics: ["Religion"], dek: "Traditionally, the West sent Christian missionaries to evangelize in the Global South. In 2018, should it be the other way around?" },
-    { title: "Hindu Today, Muslim Tomorrow: Forced Conversions in Pakistan", outlet: "The Atlantic", url: "https://www.theatlantic.com/international/archive/2017/08/hindu-muslim-pakistan/536238/?utm_source=atltw", date: "Aug 14, 2017", form: "Reportage", topics: ["Religion"], dek: "On forcible conversions in Pakistan and the impact on Pakistan’s Hindu population." },
+    { featured: true, title: "Hindu Today, Muslim Tomorrow: Forced Conversions in Pakistan", outlet: "The Atlantic", url: "https://www.theatlantic.com/international/archive/2017/08/hindu-muslim-pakistan/536238/?utm_source=atltw", date: "Aug 14, 2017", form: "Reportage", topics: ["Religion"], dek: "On forcible conversions in Pakistan and the impact on Pakistan’s Hindu population." },
     { title: "How to Write About Authoritarians Without Getting Arrested", outlet: "Literary Hub", url: "http://lithub.com/how-to-write-about-authoritarians-without-getting-arrested/", date: "May 8, 2017", form: "Essays", topics: ["Culture & Books"], dek: "On the neverending search for facts in Pakistani fiction." },
     { title: "Losing My Hair Made Me Recognize Everything I Have", outlet: "Racked", url: "https://www.racked.com/2017/5/26/15647200/female-hair-loss-privilege", date: "May 26, 2017", form: "Essays", topics: ["Style"], dek: "Haircare, I realized with every debit card charge, is a matter of privilege." }
   ],
+  // The "Written for" box shows these names, in this order. Edit the list to change it.
+  // Starts from the publications in the old site's menu, plus three recent ones.
+  writtenFor: ["The New York Times", "The Guardian", "The Atlantic", "BBC", "SAVEUR", "Roads & Kingdoms", "Literary Hub", "Marie Claire", "Vittles", "Dunya Digital"],
   audio: [
     { title: "Notes on a Scandal", outlet: "Podcast, co-hosted with Tooba Masood-Khan", url: "https://podcasts.apple.com/gb/podcast/notes-on-a-scandal/id1599754925", date: "2021–2022", dek: "On the life and death of the poet Mustafa Zaidi." },
     { title: "The Sandwich That Ate Pakistan", outlet: "The Trip / Roads & Kingdoms", url: "http://roadsandkingdoms.com/the-trip-podcast/", date: "2018" },
@@ -68,6 +72,7 @@ window.SITE = {
     fill("[data-latest]", S.writing.slice(0, latestCount).map(entry).join(""));
     fill("[data-lead]", entry(S.writing[0]));
     fill("[data-latest-after-lead]", S.writing.slice(1, latestCount).map(entry).join(""));
+    fill("[data-recent]", S.writing.filter(w => !w.featured).slice(0, latestCount).map(entry).join(""));
     fill("[data-latest-cards]", S.writing.slice(0, latestCount).map(w => `<div class="card"><ul>${entry(w)}</ul></div>`).join(""));
     fill("[data-audio]", S.audio.map(entry).join(""));
     fill("[data-newsletter-posts]", S.newsletter.posts.map(p => `<li class="nl-post">${link(p.url, esc(p.title))}<span class="nl-date">${esc(p.date)}</span></li>`).join(""));

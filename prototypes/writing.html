@@ -34,7 +34,7 @@
 <footer><div class="wrap">© Saba Imtiaz · Instagram · Buttondown · RSS</div></footer>
 <script>
   // Send "Back" to whichever round 2 homepage the visitor came from.
-  try { const r = new URL(document.referrer); if (r.origin === location.origin && /\/v\d-[^/]+\.html$/.test(r.pathname)) document.querySelectorAll("[data-home]").forEach(a => { a.href = r.pathname.split("/").pop(); }); } catch {}
+  try { const r = new URL(document.referrer); if (r.origin === location.origin && /\/(v\d|r3)-[^/]+\.html$/.test(r.pathname)) document.querySelectorAll("[data-home]").forEach(a => { a.href = r.pathname.split("/").pop(); }); } catch {}
 </script>
 </body>
 </html>
