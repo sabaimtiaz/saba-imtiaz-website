@@ -12,7 +12,7 @@ The `data/` directory contains a point-in-time export of the existing public sit
 - `data/sitemap.xml` is the sitemap used to seed the export.
 - `data/README.md` documents the export in more detail.
 - `assets/images/books/` holds the book cover images, downloaded at full size from the Squarespace site so they survive the move.
-- `prototypes/` holds homepage mockups for Saba to compare, not the final site. Round 1 (`a-`, `b-`, `c-` pages) renders from `prototypes/content.js`. Round 2 (`v1-`, `v2-`, `v3-` pages and `writing.html`) shares `warm.css` and `warm.js`; `writing-data.js` lists every article from the captured site. Round 3 (`r3-tiles.html`) uses the same files; its featured pieces and "Written for" list are set in `content.js`.
+- `prototypes/` holds homepage mockups for Saba to compare, not the final site. Round 1 (`a-`, `b-`, `c-` pages) renders from `prototypes/content.js`. Round 2 (`v1-`, `v2-`, `v3-` pages and `writing.html`) shares `warm.css` and `warm.js`; `writing-data.js` lists every article from the captured site. Round 3 (`r3-tiles.html`) and round 4 (`r4-` pages, the chosen design with inner pages, styled by `r4.css`) use the same files; featured pieces and the "Written for" list are set in `content.js`.
 
 The export currently covers 19 reachable pages. It records external article and asset URLs but does not copy third-party resources. One obsolete internal link is retained as a recorded 404 in `data/site.json`.
 

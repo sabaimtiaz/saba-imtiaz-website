@@ -18,7 +18,7 @@ window.SITE = {
     { title: "In Karachi, a Biryani for Hundreds to Celebrate the Full Moon", outlet: "SAVEUR", url: "https://www.saveur.com/story/travel/purnima-temple-karachi-pakistan/", date: "Dec 27, 2019", form: "Reportage", topics: ["Food", "Religion"], dek: "How one priest churns out cauldrons of food for Purnima, an auspicious day in the Hindu faith." },
     { title: "A Plague of Flies Descends on Karachi: ‘They’re Hounding People’", outlet: "The New York Times", url: "https://www.nytimes.com/2019/08/29/world/asia/karachi-flies-pakistan.html", date: "Aug 29, 2019", form: "Reportage", topics: [], dek: "Pakistan’s biggest city had heavy rains, bad drainage and a garbage problem — and now, bugs are everywhere." },
     { title: "‘People think we’re from another planet’: meet Karachi’s female cyclists", outlet: "The Guardian", url: "https://www.theguardian.com/cities/2019/jun/26/people-think-were-from-another-planet-meet-karachis-female-cyclists?CMP=share_btn_tw", date: "June 26, 2019", form: "Reportage", topics: ["Profiles & Interviews"] },
-    { featured: true, title: "Forever prisoners: were a father and son wrongly ensnared by America’s war on terror?", outlet: "The Guardian", url: "https://www.theguardian.com/news/2018/dec/13/saifullah-uzair-paracha-guantanamo-bay-al-qaida-war-on-terror", date: "Dec 13, 2018", form: "Longform", topics: [] },
+    { featured: true, title: "Forever prisoners: were a father and son wrongly ensnared by America’s war on terror?", outlet: "The Guardian", url: "https://www.theguardian.com/news/2018/dec/13/saifullah-uzair-paracha-guantanamo-bay-al-qaida-war-on-terror", date: "Dec 13, 2018", form: "Longform", topics: [], dek: "Saifullah Paracha, the oldest prisoner in Guantánamo Bay, will probably die in detention without ever being charged. His son is currently in a US prison. Both have been in custody for almost 15 years, accused of aiding al-Qaida. But did they?" },
     { title: "A New Generation Redefines What It Means to Be a Missionary", outlet: "The Atlantic", url: "https://www.theatlantic.com/international/archive/2018/03/young-missionaries/551585/?utm_source=gltw", date: "March 8, 2018", form: "Reportage", topics: ["Religion"], dek: "Traditionally, the West sent Christian missionaries to evangelize in the Global South. In 2018, should it be the other way around?" },
     { featured: true, title: "Hindu Today, Muslim Tomorrow: Forced Conversions in Pakistan", outlet: "The Atlantic", url: "https://www.theatlantic.com/international/archive/2017/08/hindu-muslim-pakistan/536238/?utm_source=atltw", date: "Aug 14, 2017", form: "Reportage", topics: ["Religion"], dek: "On forcible conversions in Pakistan and the impact on Pakistan’s Hindu population." },
     { title: "How to Write About Authoritarians Without Getting Arrested", outlet: "Literary Hub", url: "http://lithub.com/how-to-write-about-authoritarians-without-getting-arrested/", date: "May 8, 2017", form: "Essays", topics: ["Culture & Books"], dek: "On the neverending search for facts in Pakistani fiction." },
@@ -35,7 +35,7 @@ window.SITE = {
   ],
   books: [
     { title: "Society Girl", subtitle: "A Tale of Sex, Lies, and Scandal", detail: "Co-authored. Roli Books & Liberty Publishing, 2024", url: "https://societygirlbook.com", cover: "img/society-girl.jpg", linkLabel: "societygirlbook.com" },
-    { title: "Karachi, You’re Killing Me!", subtitle: "A novel", detail: "Penguin Random House India, 2014. Adapted as the film Noor (2017)", url: "https://sabaimtiaz.com/khibook", cover: "img/kykm.jpg", linkLabel: "About the book" }
+    { title: "Karachi, You’re Killing Me!", subtitle: "A novel", detail: "Penguin Random House India, 2014. Adapted as the film Noor (2017)", url: "https://sabaimtiaz.com/khibook", cover: "img/kykm.jpg", linkLabel: "About the book", page: "r4-book-karachi.html" }
   ],
   newsletter: {
     name: "Notes from NL",
@@ -56,7 +56,7 @@ window.SITE = {
 (() => {
   const S = window.SITE;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const link = (url, text, cls = "") => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
+  const link = (url, text, cls = "") => `<a class="${cls}" href="${esc(url)}"${/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ""}>${text}</a>`;
 
   const entry = w => `<li class="entry">
       <span class="entry-meta"><span class="entry-date">${esc(w.date)}</span><span class="entry-outlet">${esc(w.outlet)}</span></span>
@@ -76,9 +76,11 @@ window.SITE = {
     fill("[data-latest-cards]", S.writing.slice(0, latestCount).map(w => `<div class="card"><ul>${entry(w)}</ul></div>`).join(""));
     fill("[data-audio]", S.audio.map(entry).join(""));
     fill("[data-newsletter-posts]", S.newsletter.posts.map(p => `<li class="nl-post">${link(p.url, esc(p.title))}<span class="nl-date">${esc(p.date)}</span></li>`).join(""));
+    // Round 4 pages link each book to its page on the new site; earlier rounds link to the old site.
+    const bookHref = b => (document.body.dataset.bookPages && b.page) || b.url;
     fill("[data-books]", S.books.map(b => `<article class="book">
-        <a class="book-cover" href="${esc(b.url)}" target="_blank" rel="noopener"><img src="${esc(b.cover)}" alt="Cover of ${esc(b.title)}" loading="lazy"></a>
-        <div class="book-text"><h3 class="book-title">${esc(b.title)}</h3><p class="book-sub">${esc(b.subtitle)}</p><p class="book-detail">${esc(b.detail)}</p>${link(b.url, esc(b.linkLabel) + " →", "book-link")}</div>
+        <a class="book-cover" href="${esc(bookHref(b))}"${/^https?:/.test(bookHref(b)) ? ' target="_blank" rel="noopener"' : ""}><img src="${esc(b.cover)}" alt="Cover of ${esc(b.title)}" loading="lazy"></a>
+        <div class="book-text"><h3 class="book-title">${esc(b.title)}</h3><p class="book-sub">${esc(b.subtitle)}</p><p class="book-detail">${esc(b.detail)}</p>${link(bookHref(b), esc(b.linkLabel) + " →", "book-link")}</div>
       </article>`).join(""));
     fill("[data-bio]", esc(S.bio));
     fill("[data-contact]", esc(S.contact));

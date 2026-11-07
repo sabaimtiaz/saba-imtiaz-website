@@ -34,19 +34,20 @@
 
   function outlets() {
     const rows = window.ARCHIVE || [];
+    const W = document.body.dataset.writingPage || "writing.html";
     const all = countBy(rows.filter(r => r.outlet !== "Other"), r => r.outlet);
     document.querySelectorAll("[data-outlets]").forEach(el => {
       if (el.dataset.source === "chosen" && window.SITE?.writtenFor) {
-        el.innerHTML = window.SITE.writtenFor.map(o => `<li><a href="writing.html#o-${slug(o)}">${esc(o)}</a></li>`).join("");
+        el.innerHTML = window.SITE.writtenFor.map(o => `<li><a href="${W}#o-${slug(o)}">${esc(o)}</a></li>`).join("");
         const note = el.parentElement.querySelector("[data-outlets-note]");
-        if (note) note.innerHTML = `…and ${all.length - window.SITE.writtenFor.length} more. <a href="writing.html">All ${rows.length} pieces →</a>`;
+        if (note) note.innerHTML = `…and ${all.length - window.SITE.writtenFor.length} more. <a href="${W}">All ${rows.length} pieces →</a>`;
         return;
       }
       const limit = Number(el.dataset.limit || all.length);
       const showCount = el.dataset.counts === "true";
-      el.innerHTML = all.slice(0, limit).map(([o, n]) => `<li><a href="writing.html#o-${slug(o)}">${esc(o)}</a>${showCount ? `<span class="count">${n}</span>` : ""}</li>`).join("");
+      el.innerHTML = all.slice(0, limit).map(([o, n]) => `<li><a href="${W}#o-${slug(o)}">${esc(o)}</a>${showCount ? `<span class="count">${n}</span>` : ""}</li>`).join("");
       const note = el.parentElement.querySelector("[data-outlets-note]");
-      if (note) note.innerHTML = limit < all.length ? `…and ${all.length - limit} more. <a href="writing.html">All ${rows.length} pieces →</a>` : `<a href="writing.html">All ${rows.length} pieces, by outlet and topic →</a>`;
+      if (note) note.innerHTML = limit < all.length ? `…and ${all.length - limit} more. <a href="${W}">All ${rows.length} pieces →</a>` : `<a href="${W}">All ${rows.length} pieces, by outlet and topic →</a>`;
     });
     document.querySelectorAll("[data-outlet-total]").forEach(el => { el.textContent = all.length; });
     document.querySelectorAll("[data-piece-total]").forEach(el => { el.textContent = rows.length; });
@@ -95,11 +96,26 @@
       <div class="gallery-nav"><button type="button" class="gnav" data-step="-1" aria-label="Previous piece">←</button><span class="dots">${items.map((w, n) => `<button type="button" class="dot" data-n="${n}" aria-label="Show ${esc(w.title)}" aria-pressed="${n === 0}"></button>`).join("")}</span><button type="button" class="gnav" data-step="1" aria-label="Next piece">→</button><span class="gcount" aria-live="polite">1 / ${items.length}</span></div>`;
     const slides = [...box.querySelectorAll(".slide")], dots = [...box.querySelectorAll(".dot")], count = box.querySelector(".gcount");
     const show = n => { i = (n + items.length) % items.length; slides.forEach((s, k) => { s.hidden = k !== i; }); dots.forEach((d, k) => d.setAttribute("aria-pressed", String(k === i))); count.textContent = `${i + 1} / ${items.length}`; };
-    box.querySelector(".gallery-nav").addEventListener("click", e => { const s = e.target.closest("[data-step]"), d = e.target.closest("[data-n]"); if (s) show(i + Number(s.dataset.step)); if (d) show(Number(d.dataset.n)); });
+    box.addEventListener("click", e => { const s = e.target.closest("[data-step]"), d = e.target.closest("[data-n]"); if (s) show(i + Number(s.dataset.step)); else if (d) show(Number(d.dataset.n)); });
     // Turns the page every 8 seconds unless the visitor is reading it, using it, or prefers no motion.
     let paused = false; ["mouseenter", "focusin"].forEach(ev => box.addEventListener(ev, () => { paused = true; })); ["mouseleave", "focusout"].forEach(ev => box.addEventListener(ev, () => { paused = false; }));
     const still = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } })();
     if (!still) galleryTimer = setInterval(() => { if (!paused && !document.hidden) show(i + 1); }, 8000);
+  }
+
+  // Round 4: one header and footer for every page, like a Jekyll include. The page names itself with <body data-page="...">.
+  const NAV = [["writing", "Writing", "r4-writing.html"], ["books", "Books", "r4-books.html"], ["audio", "Audio", "r4-audio.html"], ["newsletter", "Newsletter", "r4-newsletter.html"], ["knitting", "Knitting", "https://sabaimtiaz.github.io/knitting-blog/"], ["about", "About", "r4-about.html"]];
+  function siteChrome() {
+    const page = document.body.dataset.page;
+    document.querySelectorAll("[data-site-header]").forEach(el => {
+      const tag = page === "home" ? "h1" : "p";
+      el.innerHTML = `<div class="topbar"><div class="wrap"><span>Round 4 · <strong>${esc(el.dataset.label || "")}</strong> · a mockup</span><a href="index.html">← All rounds</a></div></div>
+        <header class="mast"><div class="wrap"><${tag} class="wordmark"><a href="r4-home.html">Saba Imtiaz</a></${tag}><p class="tagline">Journalist, researcher and author</p>
+        <nav aria-label="Main"><ul>${NAV.map(([k, label, href]) => `<li><a href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}${k === page ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ul></nav></div></header>`;
+    });
+    document.querySelectorAll("[data-site-footer]").forEach(el => {
+      el.outerHTML = `<footer><div class="wrap">© Saba Imtiaz · <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a> · <a href="r4-newsletter.html">Newsletter</a> · <a href="#">RSS</a></div></footer>`;
+    });
   }
 
   function writingPage() {
@@ -138,7 +154,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    palettes(); options(); outlets(); featured(); writingPage();
+    siteChrome(); palettes(); options(); outlets(); featured(); writingPage();
     if (window.renderSite) window.renderSite({ latest: Number(document.body.dataset.latestCount || 4) });
   });
 })();
