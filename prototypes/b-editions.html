@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saba Imtiaz · Prototype B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: a publisher's catalogue. One typeface, wide white margins, a contents-page list of writing, books shown as objects on a grey ground. */
+:root {
+  --bg: #ffffff; --fg: #151b23; --muted: #646b75; --rule: #e3e5e8; --blue: #1f2f8f; --panel: #f1f1ef;
+  --display: "Libre Caslon Display", "Big Caslon", "Adobe Caslon Pro", Georgia, serif;
+  --text: "Libre Caslon Text", "Adobe Caslon Pro", Georgia, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #10131a; --fg: #eceef2; --muted: #9aa1ad; --rule: #262b35; --blue: #9fb0ff; --panel: #191d26; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #10131a; --fg: #eceef2; --muted: #9aa1ad; --rule: #262b35; --blue: #9fb0ff; --panel: #191d26; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--text); -webkit-font-smoothing: antialiased; text-wrap: pretty; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--blue); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+ul { list-style: none; margin: 0; padding: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+h2.sec { font: italic 400 1rem/1 var(--text); color: var(--muted); margin: 0 0 22px; }
+
+.mockbar { background: var(--panel); font-size: 0.78rem; color: var(--muted); }
+.mockbar .wrap { display: flex; justify-content: space-between; gap: 12px; padding-block: 8px; flex-wrap: wrap; }
+.mockbar a { text-decoration: underline; text-underline-offset: 2px; }
+
+header.top { border-bottom: 1px solid var(--rule); position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.top .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-block: 18px; gap: 16px; }
+.top nav { display: flex; gap: 22px; font-size: 0.92rem; }
+.top nav.right { justify-content: flex-end; }
+.wordmark { font: 400 1.45rem/1 var(--display); letter-spacing: 0.01em; white-space: nowrap; }
+
+/* Lead piece: the newest work, set like a book jacket */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; padding-block: 28px 0; }
+.hero-panel { background: var(--panel); padding: clamp(28px, 6vw, 72px); display: grid; align-content: center; min-height: 420px; }
+.hero-panel .entry { display: grid; gap: 18px; }
+.hero-panel .entry-meta { font-style: italic; color: var(--muted); display: flex; gap: 10px; }
+.hero-panel .entry-title { font: 400 clamp(1.9rem, 3.8vw, 3.1rem)/1.12 var(--display); color: var(--blue); text-wrap: balance; max-width: 20ch; }
+.hero-panel .entry-dek { margin: 0; font-size: 1.1rem; max-width: 40ch; }
+.hero-panel .entry-form { display: none; }
+.hero-side { background: var(--panel); padding: clamp(24px, 4vw, 44px); display: grid; align-content: start; gap: 6px; }
+.hero-side .entry { padding: 14px 0; border-top: 1px solid var(--rule); display: grid; gap: 4px; }
+.hero-side .entry:first-child { border-top: 0; }
+.hero-side .entry-title { font-size: 1.05rem; line-height: 1.35; }
+.hero-side .entry-dek, .hero-side .entry-form { display: none; }
+
+/* Contents-page list */
+.entry-meta { font-size: 0.85rem; display: flex; gap: 10px; flex-wrap: wrap; color: var(--muted); }
+.entry-date { font-variant-numeric: tabular-nums; }
+.entry-outlet { font-style: italic; }
+.index .entry { display: grid; grid-template-columns: minmax(0, 1fr) 190px 120px; gap: 4px 20px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--rule); }
+.index .entry-meta { display: contents; }
+.index .entry-title { grid-column: 1; grid-row: 1; font-size: 1.12rem; }
+.index .entry-outlet { grid-column: 2; grid-row: 1; color: var(--muted); }
+.index .entry-date { grid-column: 3; grid-row: 1; text-align: right; color: var(--muted); }
+.index .entry-dek { grid-column: 1; margin: 2px 0 0; color: var(--muted); font-size: 0.92rem; }
+.index .entry-form { display: none; }
+
+.band { padding-block: 64px 0; }
+.browse-row { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; padding: 6px 0; }
+.browse-axis { font-style: italic; color: var(--muted); min-width: 64px; }
+.browse-chips { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.chip { background: none; border: 0; padding: 2px 0; font: 400 0.98rem/1.4 var(--text); color: var(--fg); cursor: pointer; border-bottom: 1px solid transparent; }
+.chip:hover { color: var(--blue); }
+.chip[aria-pressed="true"] { color: var(--blue); border-bottom-color: var(--blue); }
+.browse-count { margin: 26px 0 8px; font-style: italic; color: var(--muted); font-size: 0.9rem; }
+
+/* Books as objects */
+.books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.book { background: var(--panel); display: grid; grid-template-rows: auto auto; }
+.book-cover { display: grid; place-items: center; padding: 48px 24px 28px; }
+.book-cover img { width: min(230px, 60%); box-shadow: 0 18px 30px -18px rgba(0,0,0,0.45); }
+.book-text { padding: 0 32px 32px; text-align: center; }
+.book-title { font: 400 1.5rem/1.2 var(--display); margin: 0; }
+.book-sub { margin: 4px 0 8px; font-style: italic; }
+.book-detail { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
+.book-link { color: var(--blue); }
+
+.lower { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; padding-block: 64px; }
+.lower > * { min-width: 0; }
+.lower .entry { padding: 12px 0; border-top: 1px solid var(--rule); display: grid; gap: 2px; }
+.lower .entry-meta { display: flex; gap: 8px; color: var(--muted); }
+.lower .entry-dek { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.nl-post { padding: 12px 0; border-top: 1px solid var(--rule); display: grid; gap: 2px; }
+.nl-date { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+.signup { display: grid; grid-template-columns: minmax(0, 1fr) auto; margin-top: 18px; border-bottom: 1px solid var(--fg); }
+.signup input { border: 0; background: transparent; color: var(--fg); padding: 10px 0; font: 1rem var(--text); min-width: 0; }
+.signup button { border: 0; background: none; color: var(--blue); font: 400 1rem var(--text); cursor: pointer; padding: 0 0 0 12px; }
+.signup-note { font-size: 0.82rem; color: var(--blue); min-height: 1.2em; margin-top: 8px; font-style: italic; }
+.about p { margin: 0 0 14px; }
+.contact span { user-select: all; color: var(--blue); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; color: var(--muted); font-size: 0.85rem; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 900px) {
+  .hero, .books { grid-template-columns: minmax(0, 1fr); }
+  .hero-panel { min-height: 0; }
+  .lower { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .index .entry { grid-template-columns: minmax(0, 1fr) auto; }
+  .index .entry-outlet { grid-column: 1; grid-row: 2; }
+  .index .entry-date { grid-column: 2; grid-row: 1; }
+  .index .entry-dek { grid-row: 3; }
+}
+@media (max-width: 560px) {
+  .top .wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 10px; padding-block: 14px; }
+  .top nav { gap: 16px; font-size: 0.88rem; }
+  .top nav.left { order: 2; } .top nav.right { order: 3; }
+  .wordmark { order: 1; }
+  header.top { position: static; }
+}
+</style>
+</head>
+<body>
+<div class="mockbar"><div class="wrap"><span>Prototype B of 3 · <strong>Editions</strong> · a mockup, so most menu links don’t go anywhere yet</span><a href="index.html">← All three directions</a></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <nav class="left" aria-label="Writing"><a href="#writing">Writing</a><a href="#books">Books</a><a href="#audio">Audio</a></nav>
+    <a class="wordmark" href="#">Saba Imtiaz</a>
+    <nav class="right" aria-label="More"><a href="#newsletter">Newsletter</a><a href="#about">About</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <section class="hero-panel" aria-label="Newest piece"><ul data-lead></ul></section>
+    <section class="hero-side" aria-labelledby="recent-h">
+      <h2 class="sec" id="recent-h">Also recent</h2>
+      <ul data-latest-after-lead></ul>
+    </section>
+  </div>
+
+  <section class="band" id="writing" aria-labelledby="writing-h">
+    <div class="wrap">
+      <h2 class="sec" id="writing-h">Writing</h2>
+      <div data-browse></div>
+      <p class="browse-count" data-browse-count></p>
+      <ul class="index" data-browse-list></ul>
+    </div>
+  </section>
+
+  <section class="band" id="books" aria-labelledby="books-h">
+    <div class="wrap">
+      <h2 class="sec" id="books-h">Books</h2>
+      <div class="books" data-books></div>
+    </div>
+  </section>
+
+  <div class="wrap lower">
+    <section id="newsletter" aria-labelledby="nl-h">
+      <h2 class="sec" id="nl-h">Newsletter · Notes from NL</h2>
+      <ul data-newsletter-posts></ul>
+      <form class="signup" data-signup>
+        <input id="nl-email-b" type="email" placeholder="Your email address" aria-label="Email address" required>
+        <button type="submit">Subscribe →</button>
+      </form>
+      <div class="signup-note" data-signup-note></div>
+    </section>
+    <section id="audio" aria-labelledby="audio-h">
+      <h2 class="sec" id="audio-h">Audio</h2>
+      <ul data-audio></ul>
+    </section>
+    <section id="about" class="about" aria-labelledby="about-h">
+      <h2 class="sec" id="about-h">About</h2>
+      <p data-bio></p>
+      <p class="contact">Commissions and pitches: <span data-contact></span></p>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© Saba Imtiaz</span><span>Instagram · Knitting · RSS</span></div></footer>
+
+<script src="content.js"></script>
+<script>renderSite({ latest: 5 });</script>
+</body>
+</html>

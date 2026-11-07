@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saba Imtiaz · Variant 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="warm.css">
+<script src="content.js"></script>
+<script src="writing-data.js"></script>
+<script src="warm.js"></script>
+<style>
+/* Variant 1: C's tiles with B's Caslon. Newest piece and About share the first row. */
+.t-lead { display: grid; align-content: end; min-height: 400px; }
+.side-stack { display: grid; gap: 14px; align-content: start; min-width: 0; }
+@media (max-width: 900px) { .t-lead { min-height: 300px; } .side-stack { grid-column: span 12; } }
+</style>
+</head>
+<body data-latest-count="4">
+<div class="topbar"><div class="wrap"><span>Round 2 · <strong>Variant 1: Tiles</strong> · a mockup</span><div class="palettes" data-palettes></div><a href="index.html">← All variants</a></div></div>
+
+<header class="mast">
+  <div class="wrap">
+    <h1 class="wordmark">Saba Imtiaz</h1>
+    <p class="tagline">Journalist, researcher and author</p>
+    <nav aria-label="Main"><ul><li><a href="writing.html">Writing</a></li><li><a href="#books">Books</a></li><li><a href="#audio">Audio</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#knitting">Knitting</a></li><li><a href="#about">About</a></li></ul></nav>
+  </div>
+</header>
+
+<main class="wrap mosaic">
+  <section class="tile t1 span-7 t-lead lead" aria-label="Newest piece"><ul data-lead></ul></section>
+  <section class="tile t3 span-5" id="about" aria-labelledby="about-h">
+    <h2 class="caps" id="about-h">About</h2>
+    <p class="about-text">I’m an independent journalist, author and researcher. I write about culture, human rights, religion, food and urban life.</p>
+    <p class="about-facts">I’ve reported from Jordan, Lebanon, the UAE, Pakistan and Afghanistan, and I’m now based in the Netherlands. I co-wrote <em>Society Girl</em> and wrote the novel <em>Karachi, You’re Killing Me!</em>, which became the film <em>Noor</em>.</p>
+    <p class="contact">Commissions and pitches: <span data-contact></span></p>
+    <a class="more" href="#about">More about me</a>
+  </section>
+
+  <section class="tile t2 span-4 stack" aria-labelledby="recent-h">
+    <h2 class="caps" id="recent-h">Also recent</h2>
+    <ul data-latest-after-lead></ul>
+    <a class="more" href="writing.html">All writing</a>
+  </section>
+  <section class="tile t1 span-4" aria-labelledby="outlets-h">
+    <h2 class="caps" id="outlets-h">Written for</h2>
+    <ul class="outlets" data-outlets data-limit="12"></ul>
+    <p class="outlets-note" data-outlets-note></p>
+  </section>
+  <section class="tile t3 span-4" id="newsletter" aria-labelledby="nl-h">
+    <h2 class="caps" id="nl-h">Newsletter</h2>
+    <p class="nl-name">Notes from NL</p>
+    <ul data-newsletter-posts></ul>
+    <form class="signup" data-signup>
+      <input id="nl-email-v1" type="email" placeholder="Your email" aria-label="Email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="signup-note" data-signup-note></div>
+  </section>
+
+  <section class="tile t2 span-8" id="books" aria-labelledby="books-h">
+    <h2 class="caps" id="books-h">Books</h2>
+    <div class="books" data-books></div>
+  </section>
+  <div class="span-4 side-stack">
+    <section class="tile t1 audio" id="audio" aria-labelledby="audio-h">
+      <h2 class="caps" id="audio-h">Audio</h2>
+      <ul data-audio></ul>
+    </section>
+    <section class="tile t3 knit" id="knitting" aria-labelledby="knit-h">
+      <h2 class="caps" id="knit-h">Knitting</h2>
+      <p>Finished objects and works in progress.</p>
+      <a class="more" href="https://sabaimtiaz.github.io/knitting-blog/" target="_blank" rel="noopener">Knitting blog</a>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">© Saba Imtiaz · Instagram · Buttondown · RSS</div></footer>
+</body>
+</html>

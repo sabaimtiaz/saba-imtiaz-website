@@ -1,0 +1,25 @@
+---
+layout: default
+title: Books
+section: books
+---
+<div class="page-head"><h1>Books</h1></div>
+<div class="mosaic">
+  {%- for book in site.data.books -%}
+  {%- assign href = book.link -%}{%- unless href contains "://" -%}{%- assign href = book.link | relative_url -%}{%- endunless -%}
+  <section class="tile {% cycle 't1', 't3' %} span-12" aria-labelledby="book-{{ forloop.index }}">
+    <div class="book-hero">
+      <a href="{{ href }}"><img src="{{ book.cover | relative_url }}" alt="Cover of {{ book.title }}" width="600" height="900"></a>
+      <div>
+        <p class="caps kicker">{{ book.kind }} · {{ book.year }}</p>
+        <h2 id="book-{{ forloop.index }}">{{ book.title }}</h2>
+        <p class="sub">{{ book.subtitle }}</p>
+        <p class="detail">{{ book.detail }}</p>
+        <p>{{ book.blurb }}</p>
+        <div class="pill-links"><a href="{{ href }}">{{ book.link_label }}</a></div>
+      </div>
+    </div>
+    <blockquote class="quote" style="margin-top: 28px"><p>“{{ book.quote }}”</p><cite>{{ book.quote_source }}</cite></blockquote>
+  </section>
+  {%- endfor -%}
+</div>

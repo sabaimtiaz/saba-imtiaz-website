@@ -1,0 +1,267 @@
+<title>Saba Imtiaz Website Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Libre+Caslon+Display&family=Jost:wght@300;400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a short cover letter, then three cards side by side, each set in its own direction's type, then the questions. */
+:root {
+  --bg: #fbfaf8; --fg: #1d1b1a; --muted: #6c6763; --rule: #e4e0dc; --card: #ffffff; --link: #1f2f8f;
+  --a: #b8102c; --b: #1f2f8f; --c: #6b2e3c; --c-bg: #f4e4dd;
+  --text: "Source Serif 4", Georgia, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #141312; --fg: #f0ece8; --muted: #a59f99; --rule: #2d2a28; --card: #1c1a19; --link: #9fb0ff; --a: #ff6b7d; --b: #9fb0ff; --c: #e3a3b1; --c-bg: #33242a; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #141312; --fg: #f0ece8; --muted: #a59f99; --rule: #2d2a28; --card: #1c1a19; --link: #9fb0ff; --a: #ff6b7d; --b: #9fb0ff; --c: #e3a3b1; --c-bg: #33242a; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 17px/1.6 var(--text); }
+a { color: var(--link); }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.page { max-width: 1120px; margin: 0 auto; padding-block: 48px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.intro { max-width: 640px; }
+.intro h1 { font: 400 clamp(2rem, 5vw, 2.8rem)/1.1 var(--text); margin: 0 0 18px; text-wrap: balance; }
+.intro p { margin: 0 0 14px; max-width: 65ch; text-wrap: pretty; }
+.small { font-size: 0.9rem; color: var(--muted); }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 40px 0 56px; }
+.card { background: var(--card); border: 1px solid var(--rule); display: grid; grid-template-rows: auto 1fr auto; min-width: 0; color: var(--fg); text-decoration: none; transition: border-color 0.15s; }
+.card:hover { border-color: var(--fg); }
+.sample { height: 170px; display: grid; place-items: center; padding: 20px; border-bottom: 1px solid var(--rule); text-align: center; }
+.s-a { font: 400 2.6rem/1 "Bodoni Moda", Didot, Georgia, serif; }
+.s-a small { display: block; font: 600 0.72rem/1 Arial, sans-serif; letter-spacing: 0.2em; color: var(--a); margin-bottom: 10px; }
+.s-b { font: 400 1.9rem/1.15 "Libre Caslon Display", Georgia, serif; color: var(--b); }
+.s-c { background: var(--c-bg); font: 300 1.3rem/1 "Jost", Futura, sans-serif; letter-spacing: 0.42em; text-transform: uppercase; color: var(--c); }
+.card-body { padding: 20px 22px 6px; }
+.card-body h2 { font-size: 1.25rem; margin: 0 0 4px; }
+.card-body .from { margin: 0 0 12px; font-style: italic; color: var(--muted); font-size: 0.92rem; }
+.card-body ul { margin: 0; padding-left: 18px; font-size: 0.95rem; }
+.card-body li + li { margin-top: 4px; }
+.open { padding: 14px 22px 20px; font-weight: 600; color: var(--link); }
+
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; border-top: 1px solid var(--rule); padding-top: 36px; }
+.two h2 { font-size: 1.3rem; margin: 0 0 12px; }
+.two ul, .two ol { margin: 0; padding-left: 20px; }
+.two li + li { margin-top: 8px; }
+.two > * { min-width: 0; }
+
+.round-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; border-top: 1px solid var(--rule); padding-top: 32px; margin-top: 56px; }
+.round-head h2 { font: 400 1.7rem/1.2 var(--text); margin: 0; }
+.round-head p { margin: 0; color: var(--muted); }
+.s-w { background: var(--c-bg); color: var(--fg); font: 400 1.9rem/1.1 "Libre Caslon Display", Georgia, serif; }
+.s-w small { display: block; font: 500 0.72rem/1 "Jost", sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: var(--c); margin-bottom: 10px; }
+.s-w.jost { font: 300 1.3rem/1 "Jost", Futura, sans-serif; letter-spacing: 0.42em; text-transform: uppercase; }
+.s-w.jost small { letter-spacing: 0.22em; }
+.writing-link { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--rule); padding: 18px 22px; margin: -38px 0 48px; color: var(--fg); text-decoration: none; }
+.writing-link:hover { border-color: var(--fg); }
+.writing-link strong { color: var(--link); }
+@media (max-width: 860px) { .cards, .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<div class="page">
+  <section class="intro">
+    <h1>Round 4: the whole site</h1>
+    <p>The homepage is now fixed to your choices: newsletter signup in the About box, the gallery in the main box, Delft blue. Visitors whose phone or laptop is in dark mode get a dark blue version automatically. There are no colour buttons.</p>
+    <p>The menu now works, so you can click around as if it were the real site: <strong>Writing, Books</strong> (with a page for <em>Karachi, You’re Killing Me!</em>), <strong>Audio, Newsletter</strong> and <strong>About</strong>. Knitting links out to your knitting blog.</p>
+  </section>
+  <a class="writing-link" href="r4-home.html" style="margin: 28px 0 0;"><span><strong>Open round 4</strong> · start at the homepage and use the menu</span><span>Open →</span></a>
+
+  <div class="two" style="margin-top: 40px;">
+    <section>
+      <h2>What each page has</h2>
+      <ul>
+        <li><strong>About:</strong> your full bio, contact and agent, languages, fellowships, signup, and the full Written for list</li>
+        <li><strong>Books:</strong> both books with a quote each. <em>Society Girl</em> links to its own site.</li>
+        <li><strong><em>Karachi</em> book page:</strong> description, buy links, the film, excerpts, six review quotes, more reviews and interviews</li>
+        <li><strong>Audio:</strong> Notes on a Scandal, other podcasts, interviews about the novel, and the BBC pieces by programme</li>
+        <li><strong>Newsletter:</strong> what it is, a large signup box, and the latest 10 letters</li>
+      </ul>
+    </section>
+    <section>
+      <h2>What we’d like to know</h2>
+      <ol>
+        <li>Anything missing or wrong on any page?</li>
+        <li>The Newsletter page has a “Regular features” box that’s our guess. Could you describe the newsletter in your own words?</li>
+        <li>Do you want a photo on the About page?</li>
+        <li>Which reviews should the book pages quote?</li>
+        <li>Many of the <em>Karachi</em> links are from 2014. Shall we drop the ones that no longer work?</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="round-head"><h2>Round 3</h2><p>Tiles with the Try bar, kept for reference.</p></div>
+  <section class="intro" style="margin-top: 20px;">
+    <p>Variant 1’s layout with Variant 2’s fonts, starting in Delft blue. The other colour schemes are still in the top bar.</p>
+    <p>A <strong>Try</strong> bar under the top bar switches between options in place, so you can compare them on the same page:</p>
+    <ul>
+      <li><strong>Newsletter signup:</strong> a blue band under the menu, a line under your name, inside the About box, or in the newsletter box as before.</li>
+      <li><strong>Main box:</strong> a gallery that turns every 8 seconds (it stops while someone’s reading it), or one featured piece picked at random on each visit.</li>
+    </ul>
+    <p>“Written for” now shows a list you choose. It starts with the publications in your current site’s menu, plus The Atlantic, Vittles and Dunya Digital. The boxes in each row are now closer in height, so there’s less empty space at the bottom.</p>
+  </section>
+  <a class="writing-link" href="r3-tiles.html" style="margin: 28px 0 0;"><span><strong>Open round 3</strong> · Tiles with the Try bar</span><span>Open →</span></a>
+
+  <div class="two" style="margin-top: 40px;">
+    <section>
+      <h2>How you’d keep it up to date</h2>
+      <ul>
+        <li>Featured pieces: add <code>featured: true</code> to any piece in the list</li>
+        <li>Written for: edit one line listing the names, in the order you want</li>
+        <li>New writing: add an entry and it appears under Recent writing and on the Writing page</li>
+      </ul>
+    </section>
+    <section>
+      <h2>What we’d like to know</h2>
+      <ol>
+        <li>Which newsletter signup position?</li>
+        <li>Gallery or random pick for the main box? Which pieces should be featured?</li>
+        <li>Which publications belong in Written for, and in what order?</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="round-head"><h2>Round 2</h2><p>Three takes on C, kept for reference.</p></div>
+  <section class="intro" style="margin-top: 20px;">
+    <p>All three keep C’s colours and boxes. In each one, About is now one of the first two boxes, and the homepage shows only the newest four pieces (three in Variant 2).</p>
+    <p>The full list now lives on its own <strong>Writing</strong> page: all 138 pieces from the old site, grouped by year, with buttons to narrow by topic or by publication. A “Written for” box on the homepage shows the range of places without listing every article.</p>
+    <p>Use the round <strong>Colours</strong> buttons at the top of any page to try four colour schemes: Rose, Sage, Delft blue and Night. The page remembers your choice as you click around.</p>
+    <p class="small">Still mockups. Article links go to the real articles; menu links and the signup box don’t do anything yet.</p>
+  </section>
+
+  <div class="cards">
+    <a class="card" href="v1-tiles.html">
+      <div class="sample s-w"><div><small>About</small>Saba Imtiaz</div></div>
+      <div class="card-body">
+        <h2>Variant 1 · Tiles</h2>
+        <p class="from">Closest to C, in B’s Caslon</p>
+        <ul>
+          <li>Newest piece and About side by side at the top</li>
+          <li>Then three boxes: recent writing, Written for, newsletter</li>
+          <li>Books, audio and knitting below</li>
+        </ul>
+      </div>
+      <div class="open">Open variant 1 →</div>
+    </a>
+    <a class="card" href="v2-about-first.html">
+      <div class="sample s-w jost"><div><small>Written for</small>Saba Imtiaz</div></div>
+      <div class="card-body">
+        <h2>Variant 2 · About first</h2>
+        <p class="from">C’s original fonts, for comparison</p>
+        <ul>
+          <li>Opens with a wide introduction in your own words</li>
+          <li>Publications listed in one line under it</li>
+          <li>Three newest pieces as three equal boxes</li>
+        </ul>
+      </div>
+      <div class="open">Open variant 2 →</div>
+    </a>
+    <a class="card" href="v3-publications.html">
+      <div class="sample s-w"><div><small>Written for</small>The New York Times · The Guardian</div></div>
+      <div class="card-body">
+        <h2>Variant 3 · Publications</h2>
+        <p class="from">Caslon throughout</p>
+        <ul>
+          <li>About beside a large box of 20 publications</li>
+          <li>Newest writing in the second row</li>
+          <li>Each publication links to its pieces on the Writing page</li>
+        </ul>
+      </div>
+      <div class="open">Open variant 3 →</div>
+    </a>
+  </div>
+  <a class="writing-link" href="writing.html"><span><strong>Writing page</strong> · shared by all three variants: 138 pieces, 38 publications, filter by topic or outlet</span><span>Open →</span></a>
+
+  <div class="two">
+    <section>
+      <h2>What changed since round 1</h2>
+      <ul>
+        <li>About moved up, into the first row (or the whole first row, in Variant 2)</li>
+        <li>Homepage shows three or four pieces, not seventeen</li>
+        <li>The full archive moved to the Writing page</li>
+        <li>“Written for” shows the range of publications at a glance</li>
+        <li>Four colour schemes to try</li>
+        <li>The essays/reportage labels are hidden for now, since the old site didn’t record them for most pieces</li>
+      </ul>
+    </section>
+    <section>
+      <h2>What we’d like to know</h2>
+      <ol>
+        <li>Which variant, or which parts of each?</li>
+        <li>Caslon (Variants 1 and 3) or C’s original fonts (Variant 2)?</li>
+        <li>Which colour scheme? Should visitors get the colour buttons too, or should we pick one?</li>
+        <li>Is “Written for” the right way to show the range? Which publications should come first?</li>
+        <li>Does the Writing page work for finding things?</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="round-head"><h2>Round 1</h2><p>The first three directions, kept for reference.</p></div>
+
+  <div class="cards">
+    <a class="card" href="a-magazine.html">
+      <div class="sample s-a"><div><small>THE LATEST</small>Saba Imtiaz</div></div>
+      <div class="card-body">
+        <h2>A · Magazine</h2>
+        <p class="from">Based on The Cut</p>
+        <ul>
+          <li>Large name at the top, centred menu</li>
+          <li>Newest piece as a big headline, then a dated list</li>
+          <li>Newsletter in a column on the right</li>
+          <li>Black and white with a red accent</li>
+        </ul>
+      </div>
+      <div class="open">Open prototype A →</div>
+    </a>
+    <a class="card" href="b-editions.html">
+      <div class="sample s-b">Saba Imtiaz</div>
+      <div class="card-body">
+        <h2>B · Editions</h2>
+        <p class="from">Based on Fitzcarraldo Editions</p>
+        <ul>
+          <li>One classic book typeface throughout</li>
+          <li>Newest piece on a grey panel, like a book jacket</li>
+          <li>Writing listed like a contents page</li>
+          <li>Book covers shown large; one deep blue</li>
+        </ul>
+      </div>
+      <div class="open">Open prototype B →</div>
+    </a>
+    <a class="card" href="c-warm.html">
+      <div class="sample s-c">Saba Imtiaz</div>
+      <div class="card-body">
+        <h2>C · Warm</h2>
+        <p class="from">Based on Maschenfein’s colours</p>
+        <ul>
+          <li>Soft rose, sand and blue tiles</li>
+          <li>Newest piece in the largest tile</li>
+          <li>Newsletter, books, audio and knitting get their own tiles</li>
+          <li>Spaced capitals for the name; no script fonts</li>
+        </ul>
+      </div>
+      <div class="open">Open prototype C →</div>
+    </a>
+  </div>
+
+  <div class="two">
+    <section>
+      <h2>Same in all three</h2>
+      <ul>
+        <li>Newest writing at the top of the homepage</li>
+        <li>Newsletter: your latest Notes from NL posts appear on their own, plus a signup box</li>
+        <li>Writing sorted by form, topic and outlet, from one list</li>
+        <li>Book pages, an audio page, About and contact</li>
+        <li>Works on phones, with a dark version for people whose phones use dark mode</li>
+        <li>Hosted free on GitHub Pages. You add a new piece by adding a few lines to one file.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>What we’d like to know</h2>
+      <ol>
+        <li>Which direction feels most like you? Mixing is fine, for example B’s type with C’s colours.</li>
+        <li>Anything that bothers you: a font, a colour, too much white space or too little.</li>
+        <li>Are Fiction, Reportage, Longform, Essays and Columns the right labels? Is anything missing, such as Reviews?</li>
+        <li>Should knitting get a spot on the homepage or only in the menu? What’s your Ravelry link?</li>
+        <li>Anything from the current site you’d like to drop?</li>
+      </ol>
+    </section>
+  </div>
+</div>

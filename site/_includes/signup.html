@@ -1,0 +1,5 @@
+{%- comment -%} Buttondown signup. It opens Buttondown's confirmation page in a new tab. Pass a unique `id`. {%- endcomment -%}
+<form class="signup" action="{{ site.newsletter.subscribe }}" method="post" target="_blank">
+  <input id="email-{{ include.id }}" type="email" name="email" placeholder="Your email" aria-label="Email address" autocomplete="email" required>
+  <button type="submit">Subscribe</button>
+</form>

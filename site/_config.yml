@@ -1,0 +1,34 @@
+# Site settings. After changing this file, GitHub rebuilds the site as usual.
+title: Saba Imtiaz
+tagline: Journalist, researcher and author
+description: Saba Imtiaz is an independent journalist, author and researcher writing about culture, human rights, religion, food and urban life.
+url: https://sabaimtiaz.com
+contact: saba[@]mm.st
+newsletter:
+  name: Notes from NL
+  url: https://buttondown.com/sabaimtiaz
+  feed: https://buttondown.com/sabaimtiaz/rss
+  subscribe: https://buttondown.com/api/emails/embed-subscribe/sabaimtiaz
+knitting_url: https://sabaimtiaz.github.io/knitting-blog/
+instagram_url: https://www.instagram.com/sabaimtiaz/
+
+# Pages live at clean addresses such as /about/ and /books/karachi-youre-killing-me/.
+permalink: pretty
+
+# One Markdown file per piece in _writing/ and per audio item in _audio/.
+collections:
+  writing:
+    output: false
+  audio:
+    output: false
+
+plugins:
+  - jekyll-redirect-from
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

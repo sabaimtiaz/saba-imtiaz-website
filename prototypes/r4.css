@@ -1,0 +1,92 @@
+/* Round 4: the chosen look (round 3 Tiles, Newsreader, Delft blue with automatic Night) plus the inner pages.
+   Loaded after warm.css. Layout: every page is a 12-column mosaic of tiles; inner pages open with a centred title. */
+:root { --head: "Newsreader", Georgia, serif; --text: "Newsreader", Georgia, serif; }
+[hidden] { display: none !important; }
+.wordmark { font: 300 clamp(1.6rem, 5vw, 2.4rem)/1 var(--caps); letter-spacing: 0.42em; text-transform: uppercase; padding-left: 0.42em; }
+.topbar a { margin-left: auto; }
+
+/* Homepage: signup inside About */
+.about-signup { margin-top: 22px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--fg) 14%, transparent); }
+.about-signup p { margin: 0; }
+.about-signup .signup { margin-top: 10px; }
+
+/* Homepage: featured gallery */
+[data-featured] { display: flex; flex-direction: column; }
+.feat-label { margin: 0 0 18px; color: var(--accent); }
+.slides { display: grid; }
+.slide { grid-area: 1 / 1; transition: opacity 0.35s; }
+.slide[hidden] { display: block !important; visibility: hidden; opacity: 0; }
+[data-featured] .entry { gap: 14px; }
+[data-featured] .entry-title { font: 400 clamp(1.8rem, 3.4vw, 2.6rem)/1.15 var(--head); text-wrap: balance; }
+[data-featured] .entry-dek { font-size: 1.08rem; font-style: italic; color: var(--fg); max-width: 44ch; }
+.gallery-nav { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 28px; }
+.gnav { width: 36px; height: 36px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); background: transparent; color: var(--fg); font-size: 1rem; cursor: pointer; }
+.gnav:hover { border-color: var(--accent); color: var(--accent); }
+.dots { display: flex; gap: 6px; }
+.dot { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: color-mix(in srgb, var(--fg) 25%, transparent); cursor: pointer; }
+.dot[aria-pressed="true"] { background: var(--accent); }
+.gcount { margin-left: auto; font: 400 0.75rem/1 var(--caps); letter-spacing: 0.12em; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+.t-news .nl-post:nth-child(n+4) { display: none; }
+.side-stack { display: grid; gap: 14px; align-content: start; min-width: 0; }
+
+/* Inner pages */
+.page-head { margin-bottom: 26px; }
+.page-head .lede { font-size: 1.12rem; color: var(--muted); }
+.prose p { margin: 0 0 16px; max-width: 62ch; }
+.prose p:last-child { margin-bottom: 0; }
+.prose .big { font: 400 clamp(1.3rem, 2.3vw, 1.6rem)/1.42 var(--head); color: var(--fg); }
+.facts { margin: 0; display: grid; gap: 14px; }
+.facts div { display: grid; gap: 2px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); }
+.facts div:first-child { border-top: 0; padding-top: 0; }
+.facts dt { font: 400 0.75rem/1.3 var(--caps); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; }
+.link-list li { padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); display: grid; gap: 2px; }
+.link-list li:first-child { border-top: 0; padding-top: 0; }
+.link-list .meta { font: 400 0.75rem/1.4 var(--caps); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.link-list .dek { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.inline-links { display: flex; flex-wrap: wrap; gap: 6px 0; }
+.inline-links li:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--muted); }
+.pill-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill-links a { border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); border-radius: 999px; padding: 8px 15px; font: 400 0.8rem/1 var(--caps); letter-spacing: 0.1em; }
+.pill-links a:hover { border-color: var(--accent); }
+.subhead { margin: 26px 0 12px; color: var(--accent); }
+
+/* Book pages */
+.book-hero { display: grid; grid-template-columns: minmax(160px, 260px) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+.book-hero img { width: 100%; box-shadow: 0 18px 30px -18px rgba(20, 30, 60, 0.6); }
+.book-hero h2 { font: 400 clamp(2rem, 4.4vw, 3rem)/1.08 var(--head); margin: 0 0 6px; text-wrap: balance; }
+.book-hero .sub { margin: 0 0 18px; font-style: italic; font-size: 1.15rem; }
+.book-hero .detail { margin: 0 0 18px; color: var(--muted); }
+.quote { margin: 0; display: grid; gap: 14px; align-content: start; }
+.quote p { margin: 0; font: italic 400 1.15rem/1.45 var(--head); }
+.quote cite { font: normal 400 0.75rem/1.3 var(--caps); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.quote cite a { border-bottom: 1px solid currentColor; }
+
+/* Newsletter page */
+.nl-hero .nl-name { font-size: clamp(2rem, 4.4vw, 2.9rem); }
+.nl-hero .signup { max-width: 520px; }
+.nl-hero .signup input { padding-block: 14px; font-size: 1.05rem; }
+.nl-hero .signup button { padding-inline: 26px; }
+.nl-list .nl-post { padding-block: 13px; }
+.nl-list .nl-post a { font-size: 1.12rem; }
+
+@media (max-width: 900px) { .side-stack { grid-column: span 12; } }
+@media (max-width: 560px) { .book-hero { grid-template-columns: minmax(0, 1fr); } .book-hero img { max-width: 220px; } }
+
+/* Inner pages with uneven lists: two columns, each box as tall as its content */
+.masonry { columns: 2; column-gap: 14px; }
+.masonry > .tile { break-inside: avoid; margin-bottom: 14px; display: block; }
+@media (max-width: 900px) { .masonry { columns: 1; } }
+
+/* Books page: one book per row */
+.books-page .tile { grid-column: span 12; }
+.books-page .book-hero { grid-template-columns: minmax(160px, 280px) minmax(0, 1fr); }
+.books-page .book-hero > div { max-width: 62ch; }
+@media (max-width: 560px) { .books-page .book-hero { grid-template-columns: minmax(0, 1fr); } }
+
+/* Dark mode for round 4: a night version of Delft blue (replaces round 2's rose-tinted Night) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-palette]) { --bg: #11161f; --fg: #edf0f5; --muted: #a9b3c3; --accent: #9fb9ea; --tile1: #1b2434; --tile2: #22252b; --tile3: #2a2227; --rule: #2c3443; color-scheme: dark; }
+}
+:root[data-theme="dark"]:not([data-palette]) { --bg: #11161f; --fg: #edf0f5; --muted: #a9b3c3; --accent: #9fb9ea; --tile1: #1b2434; --tile2: #22252b; --tile3: #2a2227; --rule: #2c3443; color-scheme: dark; }

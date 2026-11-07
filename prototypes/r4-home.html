@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-palette-key="saba-r4" data-default-palette="delft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saba Imtiaz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="warm.css">
+<link rel="stylesheet" href="r4.css">
+<script src="content.js"></script>
+<script src="writing-data.js"></script>
+<script src="warm.js"></script>
+</head>
+<body data-page="home" data-book-pages="true" data-writing-page="r4-writing.html" data-latest-count="3">
+<div data-site-header data-label="Home"></div>
+
+<main class="wrap mosaic">
+  <section class="tile t1 span-7" aria-label="Featured writing" data-featured></section>
+  <section class="tile t3 span-5" aria-labelledby="about-h">
+    <h2 class="caps" id="about-h">About</h2>
+    <p class="about-text">I’m an independent journalist, author and researcher. I write about culture, human rights, religion, food and urban life.</p>
+    <p class="about-facts">I’ve reported from Jordan, Lebanon, the UAE, Pakistan and Afghanistan, and I’m now based in the Netherlands. I co-wrote <em>Society Girl</em> and wrote the novel <em>Karachi, You’re Killing Me!</em>, which became the film <em>Noor</em>.</p>
+    <p class="contact">Commissions and pitches: <span data-contact></span></p>
+    <a class="more" href="r4-about.html">More about me</a>
+    <div class="about-signup">
+      <p>Get <strong>Notes from NL</strong>, my newsletter.</p>
+      <form class="signup" data-signup><input id="nl-email-about" type="email" placeholder="Your email" aria-label="Email address" required><button type="submit">Subscribe</button></form>
+      <div class="signup-note" data-signup-note></div>
+    </div>
+  </section>
+
+  <section class="tile t2 span-4 stack" aria-labelledby="recent-h">
+    <h2 class="caps" id="recent-h">Recent writing</h2>
+    <ul data-recent></ul>
+    <a class="more" href="r4-writing.html">All writing</a>
+  </section>
+  <section class="tile t1 span-4" aria-labelledby="outlets-h">
+    <h2 class="caps" id="outlets-h">Written for</h2>
+    <ul class="outlets" data-outlets data-source="chosen"></ul>
+    <p class="outlets-note" data-outlets-note></p>
+  </section>
+  <section class="tile t3 span-4 t-news" aria-labelledby="nl-h">
+    <h2 class="caps" id="nl-h">Newsletter</h2>
+    <p class="nl-name">Notes from NL</p>
+    <ul data-newsletter-posts></ul>
+    <a class="more" href="r4-newsletter.html">All letters</a>
+  </section>
+
+  <section class="tile t2 span-8" aria-labelledby="books-h">
+    <h2 class="caps" id="books-h">Books</h2>
+    <div class="books" data-books></div>
+  </section>
+  <div class="span-4 side-stack">
+    <section class="tile t1 audio" aria-labelledby="audio-h">
+      <h2 class="caps" id="audio-h">Audio</h2>
+      <ul data-audio></ul>
+      <a class="more" href="r4-audio.html">All audio</a>
+    </section>
+    <section class="tile t3 knit" aria-labelledby="knit-h">
+      <h2 class="caps" id="knit-h">Knitting</h2>
+      <p>Finished objects and works in progress.</p>
+      <a class="more" href="https://sabaimtiaz.github.io/knitting-blog/" target="_blank" rel="noopener">Knitting blog</a>
+    </section>
+  </div>
+</main>
+
+<div data-site-footer></div>
+</body>
+</html>

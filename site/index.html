@@ -1,0 +1,94 @@
+---
+layout: default
+section: home
+main_class: mosaic
+---
+{%- assign by_date = site.writing | sort: "date" | reverse -%}
+{%- assign featured = by_date | where: "featured", true -%}
+{%- assign recent = by_date | where: "featured", false -%}
+{%- assign outlet_count = site.writing | map: "outlet" | uniq | size -%}
+{%- assign listed = site.data.written_for | where_exp: "o", "o.link == nil" | size -%}
+
+<section class="tile t1 span-7 featured" aria-label="Featured writing" data-gallery>
+  <h2 class="caps">Featured</h2>
+  <div class="slides">
+    {%- for item in featured -%}
+    <div class="slide"{% unless forloop.first %} hidden{% endunless %}>
+      <div class="entry">
+        <span class="entry-meta">{% if item.date_label != "" %}<span class="entry-date">{{ item.date_label }}</span>{% endif %}<span class="entry-outlet">{{ item.outlet }}</span></span>
+        <a class="entry-title" href="{{ item.link }}">{{ item.title }}</a>
+        {%- if item.subtitle != "" %}<p class="entry-sub">{{ item.subtitle }}</p>{% endif %}
+      </div>
+    </div>
+    {%- endfor -%}
+  </div>
+  <div class="gallery-nav" hidden>
+    <button type="button" class="gnav" data-step="-1" aria-label="Previous piece">←</button>
+    <span class="dots">{% for item in featured %}<button type="button" class="dot" data-n="{{ forloop.index0 }}" aria-label="Show {{ item.title | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}</span>
+    <button type="button" class="gnav" data-step="1" aria-label="Next piece">→</button>
+    <span class="gcount" aria-live="polite">1 / {{ featured.size }}</span>
+  </div>
+</section>
+
+<section class="tile t3 span-5" aria-labelledby="about-h">
+  <h2 class="caps" id="about-h">About</h2>
+  <p class="about-text">I’m an independent journalist, author and researcher. I write about culture, human rights, religion, food and urban life.</p>
+  <p class="about-facts">I’ve reported from Jordan, Lebanon, the UAE, Pakistan and Afghanistan, and I’m now based in the Netherlands. I co-wrote <em>Society Girl</em> and wrote the novel <em>Karachi, You’re Killing Me!</em>, which became the film <em>Noor</em>.</p>
+  <p class="contact">Commissions and pitches: <span>{{ site.contact }}</span></p>
+  <a class="more" href="{{ '/about/' | relative_url }}">More about me</a>
+  <div class="signup-block">
+    <p>Get <strong>{{ site.newsletter.name }}</strong>, my newsletter.</p>
+    {% include signup.html id="home" %}
+  </div>
+</section>
+
+<section class="tile t2 span-4 stack" aria-labelledby="recent-h">
+  <h2 class="caps" id="recent-h">Recent writing</h2>
+  <ul>{% for item in recent limit: 3 %}{% include entry.html item=item %}{% endfor %}</ul>
+  <a class="more" href="{{ '/writing/' | relative_url }}">All writing</a>
+</section>
+
+<section class="tile t1 span-4" aria-labelledby="outlets-h">
+  <h2 class="caps" id="outlets-h">Written for</h2>
+  <ul class="outlets">{% for o in site.data.written_for %}{% capture href %}{% if o.link %}{{ o.link | relative_url }}{% else %}{{ '/writing/' | relative_url }}#o-{{ o.name | slugify }}{% endif %}{% endcapture %}<li><a href="{{ href }}">{{ o.name }}</a></li>{% endfor %}</ul>
+  <p class="outlets-note">…and {{ outlet_count | minus: listed }} more. <a href="{{ '/writing/' | relative_url }}">All {{ site.writing.size }} pieces →</a></p>
+</section>
+
+<section class="tile t3 span-4" aria-labelledby="nl-h">
+  <h2 class="caps" id="nl-h">Newsletter</h2>
+  <p class="nl-name">{{ site.newsletter.name }}</p>
+  {% include newsletter-posts.html limit=3 %}
+  <a class="more" href="{{ '/newsletter/' | relative_url }}">All letters</a>
+</section>
+
+<section class="tile t2 span-8" aria-labelledby="books-h">
+  <h2 class="caps" id="books-h">Books</h2>
+  <div class="books">
+    {%- for book in site.data.books -%}
+    {%- assign href = book.link -%}{%- unless href contains "://" -%}{%- assign href = book.link | relative_url -%}{%- endunless -%}
+    <article class="book">
+      <a class="book-cover" href="{{ href }}"><img src="{{ book.cover | relative_url }}" alt="Cover of {{ book.title }}" width="600" height="900" loading="lazy"></a>
+      <div>
+        <h3 class="book-title">{{ book.title }}</h3>
+        <p class="book-sub">{{ book.subtitle }}</p>
+        <p class="book-detail">{{ book.detail }}</p>
+        <a class="book-link" href="{{ href }}">{{ book.link_label }} →</a>
+      </div>
+    </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+<div class="span-4 side-stack">
+  <section class="tile t1 stack" aria-labelledby="audio-h">
+    <h2 class="caps" id="audio-h">Audio</h2>
+    {%- assign audio = site.audio | where_exp: "a", "a.kind != 'interview'" | sort: "date" | reverse -%}
+    <ul>{% for item in audio limit: 4 %}{% include entry.html item=item %}{% endfor %}</ul>
+    <a class="more" href="{{ '/audio/' | relative_url }}">All audio</a>
+  </section>
+  <section class="tile t3" aria-labelledby="knit-h">
+    <h2 class="caps" id="knit-h">Knitting</h2>
+    <p>Finished objects and works in progress.</p>
+    <a class="more" href="{{ site.knitting_url }}">Knitting blog</a>
+  </section>
+</div>
