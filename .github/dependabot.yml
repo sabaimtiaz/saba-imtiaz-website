@@ -1,0 +1,30 @@
+# Checks for Ruby gem and GitHub Actions updates once a week.
+# New releases wait 7 days before Dependabot opens a PR, giving the ecosystem
+# time to catch and pull compromised or broken packages. (Security updates
+# still open immediately.)
+# If the site moves from site/ to the repository root, change "/site" to "/".
+version: 2
+updates:
+  - package-ecosystem: "bundler"
+    directory: "/site"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 7
+    groups:
+      ruby-gems:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
