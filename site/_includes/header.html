@@ -1,4 +1,4 @@
-{%- assign nav = "writing:Writing:/writing/,books:Books:/books/,audio:Audio:/audio/,newsletter:Newsletter:/newsletter/,knitting:Knitting:external,about:About:/about/" | split: "," -%}
+{%- assign nav = "writing:Writing:/writing/,books:Books:/books/,audio:Audio:/audio/,newsletter:Newsletter:/newsletter/,about:About:/about/" | split: "," -%}
 <header class="mast">
   <div class="wrap">
     {% if page.section == "home" %}<h1 class="wordmark">{% else %}<p class="wordmark">{% endif %}<a href="{{ '/' | relative_url }}">{{ site.title }}</a>{% if page.section == "home" %}</h1>{% else %}</p>{% endif %}
@@ -7,11 +7,7 @@
       <ul>
         {%- for item in nav -%}
         {%- assign bits = item | split: ":" -%}
-        {%- if bits[2] == "external" -%}
-        <li><a href="{{ site.knitting_url }}">{{ bits[1] }}</a></li>
-        {%- else -%}
         <li><a href="{{ bits[2] | relative_url }}"{% if page.section == bits[0] %} aria-current="page"{% endif %}>{{ bits[1] }}</a></li>
-        {%- endif -%}
         {%- endfor -%}
       </ul>
     </nav>

@@ -79,16 +79,9 @@ main_class: mosaic
   </div>
 </section>
 
-<div class="span-4 side-stack">
-  <section class="tile t1 stack" aria-labelledby="audio-h">
-    <h2 class="caps" id="audio-h">Audio</h2>
-    {%- assign audio = site.audio | where_exp: "a", "a.kind != 'interview'" | sort: "date" | reverse -%}
-    <ul>{% for item in audio limit: 4 %}{% include entry.html item=item %}{% endfor %}</ul>
-    <a class="more" href="{{ '/audio/' | relative_url }}">All audio</a>
-  </section>
-  <section class="tile t3" aria-labelledby="knit-h">
-    <h2 class="caps" id="knit-h">Knitting</h2>
-    <p>Finished objects and works in progress.</p>
-    <a class="more" href="{{ site.knitting_url }}">Knitting blog</a>
-  </section>
-</div>
+<section class="tile t1 span-4 stack" aria-labelledby="audio-h">
+  <h2 class="caps" id="audio-h">Audio</h2>
+  {%- assign audio = site.audio | where_exp: "a", "a.kind != 'interview'" | sort: "date" | reverse -%}
+  <ul>{% for item in audio limit: 4 %}{% include entry.html item=item %}{% endfor %}</ul>
+  <a class="more" href="{{ '/audio/' | relative_url }}">All audio</a>
+</section>
