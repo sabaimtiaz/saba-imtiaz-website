@@ -5,15 +5,12 @@ section: writing
 permalink: /writing/
 ---
 {%- assign by_date = site.writing | sort: "date" | reverse -%}
-{%- assign outlet_count = site.writing | map: "outlet" | uniq | size -%}
-{%- assign oldest = site.writing | sort: "date" | first -%}
 <div data-writing>
   <div class="page-head">
     <h1>Writing</h1>
-    <p>{{ site.writing.size }} pieces for {{ outlet_count }} publications since {{ oldest.date | date: "%Y" }}. Pick a topic or a publication to narrow the list.</p>
   </div>
   <div class="filters" data-filters hidden></div>
-  <p class="result-line" data-result-line></p>
+  <p class="result-line" data-result-line hidden></p>
   <div data-archive>
     {%- assign years = by_date | group_by_exp: "item", "item.date | date: '%Y'" -%}
     {%- for year in years -%}

@@ -68,7 +68,8 @@
       let shown = 0;
       entries.forEach(e => { const ok = matches(e); e.hidden = !ok; if (ok) shown++; });
       groups.forEach(g => { g.hidden = !g.querySelector(".entry:not([hidden])"); });
-      line.innerHTML = active ? `<span>${shown} pieces · ${esc(active.value)}</span><button type="button" data-clear>Show everything</button>` : `<span>All ${entries.length} pieces, newest first</span>`;
+      line.hidden = !active;
+      line.innerHTML = active ? `<span>${shown} pieces · ${esc(active.value)}</span><button type="button" data-clear>Show everything</button>` : "";
     };
     const setHash = () => history.replaceState(null, "", active ? `#${active.key}-${slugOf.get(active.value)}` : location.pathname);
     filters.hidden = false;
