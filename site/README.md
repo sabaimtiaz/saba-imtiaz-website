@@ -46,7 +46,7 @@ Keep the quotation marks and the `---` lines. The newest pieces appear under "Re
 | The *Karachi, You're Killing Me!* page: buy links, reviews, interviews | The lists at the top of `books/karachi-youre-killing-me.html` |
 | Podcasts, radio pieces, interviews | One file each in `_audio`, in the same style as `_writing` |
 | Your bio | `about.html` (the full bio) and the About box in `index.html` (the homepage) |
-| Fellowships and awards | The list at the top of `about.html` |
+| Fellowships | The list at the top of `about.html` |
 | Contact address, tagline, newsletter and Instagram links | `_config.yml` |
 
 The newsletter boxes fill themselves from Buttondown, so new letters appear without any editing here.
