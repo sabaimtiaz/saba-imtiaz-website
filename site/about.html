@@ -34,8 +34,8 @@ fellowships:
     <ul class="link-list">{% for f in page.fellowships %}<li><span class="meta">{{ f.year }}</span>{{ f.text }}</li>{% endfor %}</ul>
   </section>
   <section class="tile t3" aria-labelledby="pubs-h">
-    <h2 class="caps" id="pubs-h">Written for</h2>
+    <h2 class="caps" id="pubs-h">Publications</h2>
     <ul class="outlets">{% for o in outlets limit: 24 %}<li><a href="{{ '/writing/' | relative_url }}#o-{{ o.name | slugify }}">{{ o.name }}</a></li>{% endfor %}</ul>
-    <p class="outlets-note">…and {{ outlets.size | minus: 24 }} more. <a href="{{ '/writing/' | relative_url }}">All {{ site.writing.size }} pieces →</a></p>
+    <p class="outlets-note">…and {{ outlets.size | minus: 24 }} more. <a href="{{ '/writing/' | relative_url }}">More here →</a></p>
   </section>
 </div>
