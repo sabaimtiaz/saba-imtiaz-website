@@ -6,8 +6,6 @@ main_class: mosaic
 {%- assign by_date = site.writing | sort: "date" | reverse -%}
 {%- assign featured = by_date | where: "featured", true -%}
 {%- assign recent = by_date | where: "featured", false -%}
-{%- assign outlet_count = site.writing | map: "outlet" | uniq | size -%}
-{%- assign listed = site.data.written_for | where_exp: "o", "o.link == nil" | size -%}
 
 <section class="tile t1 span-7 featured" aria-label="Featured writing" data-gallery>
   <h2 class="caps">Featured</h2>
@@ -49,9 +47,9 @@ main_class: mosaic
 </section>
 
 <section class="tile t1 span-4" aria-labelledby="outlets-h">
-  <h2 class="caps" id="outlets-h">Written for</h2>
+  <h2 class="caps" id="outlets-h">Publications</h2>
   <ul class="outlets">{% for o in site.data.written_for %}{% capture href %}{% if o.link %}{{ o.link | relative_url }}{% else %}{{ '/writing/' | relative_url }}#o-{{ o.name | slugify }}{% endif %}{% endcapture %}<li><a href="{{ href }}">{{ o.name }}</a></li>{% endfor %}</ul>
-  <p class="outlets-note">…and {{ outlet_count | minus: listed }} more. <a href="{{ '/writing/' | relative_url }}">All {{ site.writing.size }} pieces →</a></p>
+  <p class="outlets-note">…and <a href="{{ '/writing/' | relative_url }}">more here →</a></p>
 </section>
 
 <section class="tile t3 span-4" aria-labelledby="nl-h">

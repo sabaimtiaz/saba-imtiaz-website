@@ -41,7 +41,7 @@ Keep the quotation marks and the `---` lines. The newest pieces appear under "Re
 
 | To change | Edit |
 |---|---|
-| The "Written for" list on the homepage | `_data/written_for.yml`. Names show in the order listed. |
+| The "Publications" list on the homepage | `_data/written_for.yml`. Names show in the order listed. |
 | Books (homepage and Books page) | `_data/books.yml` |
 | The *Karachi, You're Killing Me!* page: buy links, reviews, interviews | The lists at the top of `books/karachi-youre-killing-me.html` |
 | Podcasts, radio pieces, interviews | One file each in `_audio`, in the same style as `_writing` |

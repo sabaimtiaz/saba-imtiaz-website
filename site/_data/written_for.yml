@@ -1,4 +1,4 @@
-# The "Written for" box on the homepage shows these names, in this order.
+# The "Publications" box on the homepage shows these names, in this order.
 # Each name links to its pieces on the Writing page, so it must match the `outlet` of at least one piece.
 # Add a `link` to send it somewhere else instead (BBC pieces are on the Audio page).
 - name: The New York Times
